@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                  id="Definitions_poc"
+                  targetNamespace="http://bpmn.io/schema/bpmn"
+                  exporter="Camunda Modeler"
+                  exporterVersion="5.0.0">
+
+  <bpmn:error id="Error_CustomerNotFound" name="CUSTOMER_NOT_FOUND" errorCode="CUSTOMER_NOT_FOUND"/>
+
+  <bpmn:process id="poc_worker_demo" name="POC Worker Demo" isExecutable="true">
+
+    <!-- ===== START ===== -->
+    <bpmn:startEvent id="StartEvent_1" name="Démarrer le process">
+      <bpmn:outgoing>Flow_start_to_task</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <!-- ===== EXTERNAL TASK ===== -->
+    <!-- Variable d'entrée : scenario (string) = "OK" | "BPMN_ERROR" | "TECH_ERROR" -->
+    <!-- Variable d'entrée : msisdn (string) -->
+    <!-- Variable de sortie : identified (boolean), company (string) -->
+    <bpmn:serviceTask id="Task_CustomerIdentify"
+                      name="Customer Identify"
+                      camunda:type="external"
+                      camunda:topic="customer_identify">
+      <bpmn:incoming>Flow_start_to_task</bpmn:incoming>
+      <bpmn:outgoing>Flow_task_to_end_ok</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <!-- ===== BOUNDARY ERROR (scénario BPMN_ERROR) ===== -->
+    <bpmn:boundaryEvent id="BoundaryEvent_BpmnError"
+                        name="Client non trouvé"
+                        attachedToRef="Task_CustomerIdentify"
+                        cancelActivity="true">
+      <bpmn:outgoing>Flow_error_to_end_error</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorDef_1" errorRef="Error_CustomerNotFound"/>
+    </bpmn:boundaryEvent>
+
+    <!-- ===== END OK ===== -->
+    <bpmn:endEvent id="EndEvent_OK" name="Client identifié (OK)">
+      <bpmn:incoming>Flow_task_to_end_ok</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ===== END BPMN ERROR ===== -->
+    <bpmn:endEvent id="EndEvent_BpmnError" name="Erreur métier (CUSTOMER_NOT_FOUND)">
+      <bpmn:incoming>Flow_error_to_end_error</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <!-- ===== FLOWS ===== -->
+    <bpmn:sequenceFlow id="Flow_start_to_task"    sourceRef="StartEvent_1"         targetRef="Task_CustomerIdentify"/>
+    <bpmn:sequenceFlow id="Flow_task_to_end_ok"   sourceRef="Task_CustomerIdentify" targetRef="EndEvent_OK"/>
+    <bpmn:sequenceFlow id="Flow_error_to_end_error" sourceRef="BoundaryEvent_BpmnError" targetRef="EndEvent_BpmnError"/>
+
+  </bpmn:process>
+
+  <!-- ===== DIAGRAM ===== -->
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="poc_worker_demo">
+
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="192" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="130" y="235" width="80" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Task_CustomerIdentify_di" bpmnElement="Task_CustomerIdentify">
+        <dc:Bounds x="250" y="170" width="160" height="80"/>
+        <bpmndi:BPMNLabel/>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="EndEvent_OK_di" bpmnElement="EndEvent_OK">
+        <dc:Bounds x="482" y="192" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="457" y="235" width="87" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="BoundaryEvent_BpmnError_di" bpmnElement="BoundaryEvent_BpmnError">
+        <dc:Bounds x="382" y="232" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="355" y="275" width="90" height="14"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="EndEvent_BpmnError_di" bpmnElement="EndEvent_BpmnError">
+        <dc:Bounds x="482" y="322" width="36" height="36"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="445" y="365" width="111" height="27"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="Flow_start_to_task_di" bpmnElement="Flow_start_to_task">
+        <di:waypoint x="188" y="210"/>
+        <di:waypoint x="250" y="210"/>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_task_to_end_ok_di" bpmnElement="Flow_task_to_end_ok">
+        <di:waypoint x="410" y="210"/>
+        <di:waypoint x="482" y="210"/>
+      </bpmndi:BPMNEdge>
+
+      <bpmndi:BPMNEdge id="Flow_error_to_end_error_di" bpmnElement="Flow_error_to_end_error">
+        <di:waypoint x="400" y="268"/>
+        <di:waypoint x="400" y="340"/>
+        <di:waypoint x="482" y="340"/>
+      </bpmndi:BPMNEdge>
+
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+
+</bpmn:definitions>

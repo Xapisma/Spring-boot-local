@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_0l9zcnb" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.2.0">
+  <bpmn:process id="ffl2_sd_lan" name="FF 1.1.4.10 SD LAN 14-03-23" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="SDLAN V2 light">
+      <bpmn:outgoing>Flow_1917c77</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1917c77" sourceRef="StartEvent_1" targetRef="Activity_0u8uh59" />
+    <bpmn:sequenceFlow id="Flow_1duxtvn" sourceRef="Activity_0mxosvz" targetRef="Activity_1hopdph" />
+    <bpmn:sequenceFlow id="Flow_1311lyb" sourceRef="Activity_1hopdph" targetRef="Activity_1gb7130" />
+    <bpmn:sequenceFlow id="Flow_0k9ttkv" sourceRef="Activity_1xjlzwi" targetRef="Activity_1m6to55" />
+    <bpmn:userTask id="Activity_0mxosvz" name="Périmètre d&#39;impact des services SDLAN">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="ffl2_qualif" label="Quel type de dysfonctionnement rencontre le client avec son SD LAN?" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="ffl2_qualif_perte" name="Perte Totale de service" />
+            <camunda:value id="ffl2_qualif_degrad" name="Dégradation de service" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0uh2d62</bpmn:incoming>
+      <bpmn:outgoing>Flow_1duxtvn</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1hopdph" name="Service SD LAN impacté ?">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="ffl2_eqpt_impact" label="Quels sont les équipements SD LAN impactés ?" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="ffl2_eqpt_impact_w" name="Borne WIFI" />
+            <camunda:value id="ffl2_eqpt_impact_s" name="Switch" />
+            <camunda:value id="ffl2_eqpt_impact_ws" name="Borne WIFI + Switch" />
+            <camunda:value id="ffl2_eqpt_impact_r" name="Routeur Cisco Méraki" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1duxtvn</bpmn:incoming>
+      <bpmn:outgoing>Flow_1311lyb</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1gb7130" name="Lien d&#39;acces fonctionnel ?">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="ffl2_lien_acces" label="Le lien d&#39;accès support est-il fonctionnel ?" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="ffl2_lien_acces_ok" name="Le Lien d&#39;accès Fonctionne" />
+            <camunda:value id="ffl2_lien_acces_ko" name="Le Lien d&#39;accès Ne Fonctionne Pas" />
+            <camunda:value id="ffl2_lien_acces_nsp" name="Ne connait pas son lien d&#39;accès" />
+          </camunda:formField>
+          <camunda:formField id="ffl2_lien_acces_op" label="Quel est l&#39;opérateur du lien d&#39;accès support ?" type="string" defaultValue="Opérateur lien d&#39;accès (Bouygues, Orange,...) : ">
+            <camunda:properties>
+              <camunda:property id="Type" value="TextArea" />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1311lyb</bpmn:incoming>
+      <bpmn:outgoing>Flow_0x47brh</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1xjlzwi" name="Verbatim Client sur le problème rencontré">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="ffl2_description_pb" label="Décrire la problèmatique rencontré par le client" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0x47brh</bpmn:incoming>
+      <bpmn:outgoing>Flow_0k9ttkv</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0uh2d62" sourceRef="Activity_0u8uh59" targetRef="Activity_0mxosvz" />
+    <bpmn:userTask id="Activity_0u8uh59" name="Détection Offre SD LAN">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="ffl2_detect_sdlan" label="Vous entrez dans le Parcours SD LAN" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="ffl2_detect_sdlan" name="Compris" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1917c77</bpmn:incoming>
+      <bpmn:outgoing>Flow_0uh2d62</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_0x47brh" sourceRef="Activity_1gb7130" targetRef="Activity_1xjlzwi" />
+    <bpmn:scriptTask id="Activity_1mw0v3a" name="Dispatch" scriptFormat="groovy" camunda:resultVariable="action_ticket_1">
+      <bpmn:incoming>Flow_1sxnk6p</bpmn:incoming>
+      <bpmn:outgoing>Flow_033h5ij</bpmn:outgoing>
+      <bpmn:script>action_ticket_1 ='dispatch'</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:userTask id="Activity_1m6to55" name="Parcours terminé">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="end_diagnostic" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="end_diagnostic_ok" name="Compris" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0k9ttkv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sxnk6p</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_033h5ij" sourceRef="Activity_1mw0v3a" targetRef="Activity_0c8z2ao" />
+    <bpmn:sequenceFlow id="Flow_1sxnk6p" sourceRef="Activity_1m6to55" targetRef="Activity_1mw0v3a" />
+    <bpmn:callActivity id="Activity_0c8z2ao" name="ff015_gestion_ticket" calledElement="ff015_gestion_ticket" camunda:calledElementTenantId="rflow">
+      <bpmn:extensionElements>
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_033h5ij</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ak4467</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="Event_0u8nf0l" name="END&#10;&#10;">
+      <bpmn:incoming>Flow_1ak4467</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1ak4467" sourceRef="Activity_0c8z2ao" targetRef="Event_0u8nf0l" />
+    <bpmn:textAnnotation id="TextAnnotation_1xxobf4">
+      <bpmn:text>libelle_offre == SDLAN</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0rntbf6" sourceRef="StartEvent_1" targetRef="TextAnnotation_1xxobf4" />
+    <bpmn:textAnnotation id="TextAnnotation_0y4nwub">
+      <bpmn:text>Bifuraction avec l'offre apres la question ticket en cours dans le FTC</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1fo0cte" sourceRef="StartEvent_1" targetRef="TextAnnotation_0y4nwub" />
+    <bpmn:textAnnotation id="TextAnnotation_0jj33f5">
+      <bpmn:text>Contexte : Le parcours SD LAN que vous allez suivre va permettre de constituer une trame à destination du Back Office.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_03dvpgk" sourceRef="Activity_0u8uh59" targetRef="TextAnnotation_0jj33f5" />
+    <bpmn:textAnnotation id="TextAnnotation_0ey536c">
+      <bpmn:text>Futur tag nursering à intégrer pour un dispatch dynamique</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0igjivn" sourceRef="Activity_1m6to55" targetRef="TextAnnotation_0ey536c" />
+    <bpmn:textAnnotation id="TextAnnotation_12x39pi">
+      <bpmn:text>Le lien d'accès support est dissocié des équipements SD LAN.
+L'offre SD LAN correspond à un équipement : Borne WIFI, Switch, cisco méraki intégrant des fonctionnalités UTM, back up ...etc</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_0x01i41" sourceRef="Activity_1gb7130" targetRef="TextAnnotation_12x39pi" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="ffl2_sd_lan">
+      <bpmndi:BPMNShape id="TextAnnotation_1xxobf4_di" bpmnElement="TextAnnotation_1xxobf4" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="160" y="230" width="135" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0y4nwub_di" bpmnElement="TextAnnotation_0y4nwub" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="160" y="450" width="170" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0jj33f5_di" bpmnElement="TextAnnotation_0jj33f5" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="340" y="90" width="210" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0ey536c_di" bpmnElement="TextAnnotation_0ey536c" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="1200" y="170" width="100" height="82" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_12x39pi_di" bpmnElement="TextAnnotation_12x39pi" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="890" y="77" width="230" height="96" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1sxnk6p_di" bpmnElement="Flow_1sxnk6p" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="1410" y="347" />
+        <di:waypoint x="1500" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_033h5ij_di" bpmnElement="Flow_033h5ij" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="1600" y="347" />
+        <di:waypoint x="1700" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0x47brh_di" bpmnElement="Flow_0x47brh" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="1010" y="347" />
+        <di:waypoint x="1100" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uh2d62_di" bpmnElement="Flow_0uh2d62" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="480" y="347" />
+        <di:waypoint x="590" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0k9ttkv_di" bpmnElement="Flow_0k9ttkv" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="1200" y="347" />
+        <di:waypoint x="1310" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1311lyb_di" bpmnElement="Flow_1311lyb" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="850" y="347" />
+        <di:waypoint x="910" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1duxtvn_di" bpmnElement="Flow_1duxtvn" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="690" y="347" />
+        <di:waypoint x="750" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1917c77_di" bpmnElement="Flow_1917c77" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="298" y="347" />
+        <di:waypoint x="380" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ak4467_di" bpmnElement="Flow_1ak4467">
+        <di:waypoint x="1800" y="347" />
+        <di:waypoint x="1852" y="347" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="262" y="329" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="181" y="333" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1gwktvo_di" bpmnElement="Activity_0mxosvz" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="590" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1y71rbr_di" bpmnElement="Activity_1hopdph" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="750" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ozzdnv_di" bpmnElement="Activity_1gb7130" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="910" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_125lpze_di" bpmnElement="Activity_1xjlzwi" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="1100" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0nlxsgt_di" bpmnElement="Activity_0u8uh59" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="380" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1mw0v3a_di" bpmnElement="Activity_1mw0v3a" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="1500" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1m6to55_di" bpmnElement="Activity_1m6to55" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="1310" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0c8z2ao_di" bpmnElement="Activity_0c8z2ao" bioc:stroke="rgb(142, 36, 170)" bioc:fill="rgb(225, 190, 231)">
+        <dc:Bounds x="1700" y="307" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0u8nf0l_di" bpmnElement="Event_0u8nf0l" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="1852" y="329" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1859" y="299" width="24" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_0rntbf6_di" bpmnElement="Association_0rntbf6" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="275" y="330" />
+        <di:waypoint x="256" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1fo0cte_di" bpmnElement="Association_1fo0cte" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="278" y="365" />
+        <di:waypoint x="266" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_0x01i41_di" bpmnElement="Association_0x01i41" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="957" y="307" />
+        <di:waypoint x="946" y="173" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_03dvpgk_di" bpmnElement="Association_03dvpgk" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="435" y="307" />
+        <di:waypoint x="452" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_0igjivn_di" bpmnElement="Association_0igjivn" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="1325" y="307" />
+        <di:waypoint x="1290" y="252" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

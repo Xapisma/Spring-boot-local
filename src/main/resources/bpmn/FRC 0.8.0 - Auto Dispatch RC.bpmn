@@ -1,0 +1,934 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1ufg7ut" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.45.0">
+  <bpmn:collaboration id="Collaboration_0zfhn24">
+    <bpmn:participant id="Participant_0p5mzbv" name="Processus Auto Dispatch RC" processRef="frc080_autodispatch_rc" />
+    <bpmn:textAnnotation id="TextAnnotation_1iyzi0h">
+      <bpmn:text>RESULT_ERR list_result == null
+La variable de processus result est absente : aucun retour du service / DMN / worker.
+
+failureDetails = { activityId, errorCode, message = "result is null" }
+
+RESULT_ERR action == null OR route == null
+La map result existe mais ne contient pas les clés obligatoires action et/ou route.
+
+failureDetails = { activityId, errorCode, message = "Missing mandatory keys: action and/or route" }</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_0k4lawf">
+      <bpmn:text>DMN_RESULT_NULL: dmnResult == null
+La variable calendar n’a pas été renvoyée par le DMN ou est absente.
+
+DMN_RESULT_EMPTY : dmnResult instanceof Map et dmnResult.isEmpty()
+Le DMN renvoie une Map vide, aucune donnée exploitable.
+
+DMN_MISSING_MANDATORY_PROPERTY: Une clé obligatoire est manquante ou vide dans dmnResult Le DMN ne fournit pas l’une des valeurs critiques attendues.
+workdays, workingHours, recurringMeetings, oneTimeMeetings, teamTimeZoneId
+
+DMN_PARSE_ERROR Exception pendant Eval.me() ou appel toString()
+Format non valide, expression Groovy incorrecte, ou valeur mal formée.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_05o1o4y" sourceRef="Event_1a36oy4" targetRef="TextAnnotation_1iyzi0h" />
+    <bpmn:association id="Association_09s6rnl" sourceRef="Event_0qs30d1" targetRef="TextAnnotation_0k4lawf" />
+  </bpmn:collaboration>
+  <bpmn:process id="frc080_autodispatch_rc" name="FRC 0.8 Autodispatch RC" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_1y43drj">
+      <bpmn:lane id="Lane_0kyqf4g" name="Rflow">
+        <bpmn:flowNodeRef>Event_147iazq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1lz4te1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1ymjg62</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1hpi34x</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_08uvtsz</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0sqnyyr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1ljqpwi</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1xlk8ce</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1ndjzs2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0avxk74</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_1a36oy4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0qs30d1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0vp5e4m" name="N1">
+        <bpmn:flowNodeRef>Event_1r6b7v8</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1altu4r</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1v2ytfy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_034jyq3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_09nnuyv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1tcjw8d</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_043bqei</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0mjq6ml</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0k84epg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_13hjq1x</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:intermediateThrowEvent id="Event_1r6b7v8" name="AUTO_DISPATCH">
+      <bpmn:incoming>Flow_0zcwcl3</bpmn:incoming>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_12ted4y" name="AUTO_DISPATCH" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="Event_147iazq" name="AUTO_DISPATCH">
+      <bpmn:outgoing>Flow_131fhpz</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_1lf5djw" name="AUTO_DISPATCH" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateThrowEvent id="Event_1lz4te1" name="MANUAL_DISPATCH">
+      <bpmn:incoming>Flow_1nm9jxa</bpmn:incoming>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_0l4x4r7" name="MANUAL_DISPATCH" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:scriptTask id="Activity_1ymjg62" name="Parse error into user friendly message" scriptFormat="groovy">
+      <bpmn:incoming>Flow_0qtnn2e</bpmn:incoming>
+      <bpmn:outgoing>Flow_1nm9jxa</bpmn:outgoing>
+      <bpmn:script>import org.camunda.bpm.engine.delegate.BpmnError
+
+def failureDetails = execution.getVariable('failureDetails')
+
+def userFriendlyMessage = "Message d’erreur à copier et à coller dans le feedback : "
+if (failureDetails != null) {
+  def errorCode = failureDetails .get('errorCode')
+  def message = failureDetails .get('exception')
+    
+
+  userFriendlyMessage = "Message d’erreur à copier et à coller dans le feedback : ${message} (${errorCode})"
+
+    execution.setVariable("userFriendlyMessage", userFriendlyMessage.toString())
+
+}</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:exclusiveGateway id="Gateway_1hpi34x">
+      <bpmn:incoming>Flow_072j53q</bpmn:incoming>
+      <bpmn:incoming>Flow_1qt8qi6</bpmn:incoming>
+      <bpmn:incoming>Flow_1q04u7f</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qtnn2e</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:businessRuleTask id="Activity_08uvtsz" name="Decider le bon dispatch" camunda:resultVariable="result" camunda:decisionRef="autodispatch_rc" camunda:mapDecisionResult="singleResult">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="end">
+          <camunda:script scriptFormat="groovy">import org.camunda.bpm.engine.delegate.BpmnError
+
+def list_result = execution.getVariable('result')
+
+if (list_result != null) {
+  def action = list_result.get('action')
+  def route  = list_result.get('route')
+
+  execution.setVariable('action', action ?: '')
+  execution.setVariable('route',  route  ?: '')
+
+  if (action == null || route == null) {
+    execution.setVariable('failureDetails', [
+      activityId: execution.currentActivityId,
+      errorCode : 'RESULT_ERR',
+      message   : 'Missing mandatory keys: action and/or route'   
+    ])
+    throw new BpmnError('RESULT_ERR', 'result map missing keys')
+  }
+} else {
+  execution.setVariable('action', '')
+  execution.setVariable('route', '')
+  execution.setVariable('failureDetails', [
+    activityId: execution.currentActivityId,
+    errorCode : 'RESULT_ERR',
+    message   : 'result is null'
+    ])
+  throw new BpmnError('RESULT_ERR', 'result is null')
+}
+execution.setVariable('result', list_result.toString())</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1dku801</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ffbaog</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:scriptTask id="Activity_0sqnyyr" name="Parser" scriptFormat="groovy">
+      <bpmn:incoming>Flow_0px8hcn</bpmn:incoming>
+      <bpmn:outgoing>Flow_1og50hh</bpmn:outgoing>
+      <bpmn:script>import groovy.util.Eval
+import org.camunda.bpm.engine.delegate.BpmnError
+
+println "--- Début du script de parsing DMN ---"
+
+// Récupérer la variable 'calendar' qui contient les résultats du DMN
+def dmnResult = execution.getVariable("calendar")
+println "  Tentative de récupération de la variable 'calendar'. Valeur brute: ${dmnResult}"
+
+// Initialiser une map pour stocker la configuration parsée
+def parsedConfig = [:]
+
+println "--- Parsing DMN Results into parsedConfig ---"
+
+if (dmnResult == null) {
+    println "  ERREUR: La variable 'calendar' est null. Le DMN n'a probablement pas été exécuté ou n'a rien retourné."
+    throw new BpmnError("DMN_RESULT_NULL", "Le résultat DMN (variable 'calendar') est null. Aucune configuration à parser.")
+}
+
+// Vérifier si le dmnResult est une map vide
+if (dmnResult instanceof Map) {
+    println "  'calendar' est une instance de Map."
+    if (dmnResult.isEmpty()) {
+        println "  ERREUR: La variable 'calendar' est une map vide."
+        throw new BpmnError("DMN_RESULT_EMPTY", "Le résultat DMN (variable 'calendar') est une map vide. Aucune configuration à parser.")
+    } else {
+        println "  'calendar' est une map non vide. Clés trouvées: ${dmnResult.keySet()}"
+    }
+} else {
+    println "  ATTENTION: La variable 'calendar' n'est pas une instance de Map. Type: ${dmnResult.getClass().name}"
+    // On pourrait choisir de lever une erreur ici si dmnResult DOIT être une map.
+    // Pour l'instant, on continue en supposant que les accès par clé fonctionneront si c'est un objet avec des propriétés.
+}
+
+
+// Closure d'aide pour parser et assigner, avec gestion d'erreurs
+def parseAndAssign = { key, isEval -&gt;
+    println "  Tentative de parsing pour la clé: '$key'."
+    if (dmnResult."$key") {
+        println "    La clé '$key' existe dans le résultat DMN."
+        try {
+            def valueToAssign
+            if (isEval) {
+                println "      Utilisation de Eval.me() pour '$key'."
+                valueToAssign = Eval.me(dmnResult."$key")
+            } else {
+                println "      Conversion en String pour '$key'."
+                valueToAssign = dmnResult."$key".toString()
+            }
+            parsedConfig."$key" = valueToAssign
+            println "    Parsing réussi pour '$key'. Valeur: ${valueToAssign} (Type: ${valueToAssign.getClass().name})"
+        } catch (Exception e) {
+            println "    ERREUR: Échec du parsing pour la clé '$key'. Message: ${e.message}"
+            throw new BpmnError("DMN_PARSE_ERROR", "Erreur lors du parsing de la propriété DMN '$key': ${e.message}")
+        }
+    } else {
+        println "    ERREUR: La propriété DMN obligatoire '$key' est manquante ou vide."
+        throw new BpmnError("DMN_MISSING_MANDATORY_PROPERTY", "La propriété DMN obligatoire '$key' est manquante ou vide.")
+    }
+}
+
+// Parser et ajouter les propriétés
+parseAndAssign.call('workdays', true)
+parseAndAssign.call('workingHours', true)
+parseAndAssign.call('recurringMeetings', true)
+parseAndAssign.call('oneTimeMeetings', true)
+parseAndAssign.call('teamTimeZoneId', false)
+
+
+// Stocker la map consolidée dans une variable de processus
+execution.setVariable("parsedConfig", parsedConfig)
+println "--- Configuration parsée stockée dans la variable de processus 'parsedConfig'. Contenu: ${parsedConfig} ---"
+execution.setVariable('calendar', dmnResult.toString())
+println "--- Fin du script de parsing DMN ---"</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:scriptTask id="Activity_1ljqpwi" name="Caculer la disponibilité" scriptFormat="groovy">
+      <bpmn:incoming>Flow_1og50hh</bpmn:incoming>
+      <bpmn:outgoing>Flow_1dku801</bpmn:outgoing>
+      <bpmn:script>import java.time.DayOfWeek
+import java.time.LocalTime
+import java.time.LocalDate
+import java.time.ZonedDateTime
+import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
+import org.camunda.bpm.engine.delegate.BpmnError
+
+// ------------------------
+// Small helpers (println-only)
+// ------------------------
+def ctx() {
+    // Build a short context string to correlate logs
+    def pi = execution?.processInstanceId
+    def bk = execution?.processBusinessKey
+    def act = execution?.currentActivityId
+    return "PI=${pi} | BK=${bk} | ACT=${act}"
+}
+
+def log(msg) {
+    println "[AVAIL] ${ctx()} | ${msg}"
+}
+
+def logErr(code, message, Exception e = null) {
+    println "[AVAIL][ERROR] ${ctx()} | ${code} | ${message}"
+    if (e != null) {
+        println "[AVAIL][ERROR] ${ctx()} | Exception: ${e.getClass().getName()}: ${e.getMessage()}"
+        // Print a few stack frames via println only
+        def frames = e.getStackTrace()
+        for (int i = 0; i &lt; Math.min(frames.length, 5); i++) {
+            println "[AVAIL][ERROR] ${ctx()} |  at ${frames[i]}"
+        }
+    }
+}
+
+// ------------------------
+// Consistent error path
+// ------------------------
+def fail(String code, String message, Exception e = null) {
+    // Keep your original prints + add context
+    println code
+    println message
+    logErr(code, message, e)
+
+    execution.setVariable("failureDetails", [
+        activityId: execution.currentActivityId,
+        errorCode : code,
+        message   : message,
+        exception : e?.message
+    ])
+    throw new BpmnError(code, message)
+}
+
+// =========================
+//   AVAILABILITY FUNCTION
+// =========================
+
+def calculateAvailability(Map config, ZonedDateTime checkDateTime) {
+
+    if (config == null) {
+        fail("CONFIG_NULL", "parsedConfig is null — DMN probably failed.")
+    }
+
+    log("calculateAvailability() called with checkDateTime=${checkDateTime} (system TZ: ${checkDateTime.zone})")
+    execution.setVariable("tz_rflow", checkDateTime.zone.toString())
+
+    def isAvailable = true
+    def reason = "Disponible"
+
+    try {
+        def defaultTz = "Europe/Paris"
+        def teamZoneId
+
+        try {
+            log("Resolving team timezone. Provided='${config.teamTimeZoneId}', default='${defaultTz}'")
+            teamZoneId = config.teamTimeZoneId ? ZoneId.of(config.teamTimeZoneId)
+                                               : ZoneId.of(defaultTz)
+            log("Resolved teamZoneId=${teamZoneId}")
+        } catch(Exception e) {
+            fail("INVALID_TIMEZONE", "Invalid or unknown timezone: ${config.teamTimeZoneId}", e)
+        }
+
+        def teamLocalCheckDateTime = checkDateTime.withZoneSameInstant(teamZoneId)
+        def checkDate = teamLocalCheckDateTime.toLocalDate()
+        def checkTime = teamLocalCheckDateTime.toLocalTime()
+        def checkDayOfWeek = teamLocalCheckDateTime.getDayOfWeek()
+                .getDisplayName(TextStyle.FULL, Locale.ENGLISH).toUpperCase()
+
+        log("Team-local datetime=${teamLocalCheckDateTime} | date=${checkDate} | time=${checkTime} | day=${checkDayOfWeek}")
+
+        // ---- Workdays
+        if (!config.workdays) {
+            fail("WORKDAYS_NULL", "config.workdays missing or empty")
+        }
+        log("Configured workdays=${config.workdays}")
+
+        if (!config.workdays.contains(checkDayOfWeek)) {
+            log("Day '${checkDayOfWeek}' is NOT a workday -&gt; not available")
+            return [isAvailable:false, reason:"Jour non travaillé"]
+        }
+        log("Day '${checkDayOfWeek}' is a workday")
+
+        // ---- Working hours (support des exceptions par jour)
+        if (!config.workingHours ||
+            !config.workingHours.openingHours ||
+            !config.workingHours.closingHours) {
+            log("Missing workingHours/opening/closing -&gt; not available")
+            return [isAvailable:false, reason:"Configuration des heures de travail manquante"]
+        }
+
+        LocalTime opening
+        LocalTime closing
+
+        try {
+            log("Parsing working hours: opening='${config.workingHours.openingHours}', closing='${config.workingHours.closingHours}'")
+            opening = LocalTime.parse(config.workingHours.openingHours)
+            closing = LocalTime.parse(config.workingHours.closingHours)
+        } catch(Exception e) {
+            fail("WORKING_HOURS_PARSE", "Invalid working hours format", e)
+        }
+
+        // ---- Exceptions par jour (ex: TUESDAY)
+        try {
+            def exceptions = (config?.workingHours?.exception) ?: [:]
+            // Les clés doivent être en MAJUSCULE (ex: TUESDAY) comme dans tes logs
+            if (exceptions &amp;&amp; exceptions.containsKey(checkDayOfWeek)) {
+                def exDef = exceptions[checkDayOfWeek]
+                log("Daily exception found for ${checkDayOfWeek}: ${exDef}")
+
+                // Si l'exception fournit des horaires, on les applique
+                if (exDef?.openingHours) {
+                    try {
+                        opening = LocalTime.parse(exDef.openingHours)
+                    } catch(Exception e) {
+                        fail("WORKING_HOURS_EXCEPTION_PARSE", "Invalid exception openingHours for ${checkDayOfWeek}: ${exDef.openingHours}", e)
+                    }
+                }
+                if (exDef?.closingHours) {
+                    try {
+                        closing = LocalTime.parse(exDef.closingHours)
+                    } catch(Exception e) {
+                        fail("WORKING_HOURS_EXCEPTION_PARSE", "Invalid exception closingHours for ${checkDayOfWeek}: ${exDef.closingHours}", e)
+                    }
+                }
+
+                log("Applied exception hours for ${checkDayOfWeek}: opening=${opening}, closing=${closing}")
+            } else {
+                log("No daily exception for ${checkDayOfWeek} -&gt; using standard hours opening=${opening}, closing=${closing}")
+            }
+        } catch(Exception e) {
+            fail("WORKING_HOURS_EXCEPTION", "Error while applying daily exception for ${checkDayOfWeek}", e)
+        }
+
+        log("Final hours used for ${checkDayOfWeek}: ${opening}-${closing}, checkTime=${checkTime}")
+
+        if (checkTime.isBefore(opening) || !checkTime.isBefore(closing)) {
+            log("Time outside hours for ${checkDayOfWeek} (${opening}-${closing}) -&gt; not available")
+            return [
+                isAvailable:false,
+                reason:"En dehors des heures de travail (${opening}-${closing})"
+            ]
+        }
+        log("Time is within working hours for ${checkDayOfWeek}")
+
+        // ---- Recurring meetings
+        try {
+            def rcount = (config.recurringMeetings ?: []).size()
+            log("Checking recurring meetings (count=${rcount})")
+            for (meeting in (config.recurringMeetings ?: [])) {
+                def st = LocalTime.parse(meeting.startTime)
+                def et = LocalTime.parse(meeting.endTime)
+                def days = meeting.days ?: config.workdays
+                log("Recurring '${meeting.label}' days=${days} window=${st}-${et}, check=${checkTime} on ${checkDayOfWeek}")
+
+                if (days.contains(checkDayOfWeek) &amp;&amp;
+                    !checkTime.isBefore(st) &amp;&amp;
+                    checkTime.isBefore(et)) {
+                    log("Match recurring meeting -&gt; not available")
+                    return [
+                        isAvailable:false,
+                        reason:"Réunion récurrente: ${meeting.label} (${st}-${et})"
+                    ]
+                }
+            }
+            log("No recurring meeting conflicts")
+        } catch(Exception e) {
+            fail("RECURRING_MEETING_PARSE", "Invalid recurring meeting definition", e)
+        }
+
+        // ---- One-time meetings
+        try {
+            def ocount = (config.oneTimeMeetings ?: []).size()
+            log("Checking one-time meetings (count=${ocount})")
+            for (meeting in (config.oneTimeMeetings ?: [])) {
+                def md = LocalDate.parse(meeting.date)
+                def st = LocalTime.parse(meeting.start)
+                def et = LocalTime.parse(meeting.end)
+                log("One-time '${meeting.label}' on ${md} ${st}-${et}, check=${checkDate} ${checkTime}")
+
+                if (checkDate.isEqual(md) &amp;&amp;
+                    !checkTime.isBefore(st) &amp;&amp;
+                    checkTime.isBefore(et)) {
+                    log("Match one-time meeting -&gt; not available")
+                    return [
+                        isAvailable:false,
+                        reason:"Réunion ponctuelle: ${meeting.label} (${md} ${st}-${et})"
+                    ]
+                }
+            }
+            log("No one-time meeting conflicts")
+        } catch(Exception e) {
+            fail("ONE_TIME_MEETING_PARSE", "Invalid one-time meeting definition", e)
+        }
+
+    } catch(Exception e) {
+        fail("UNEXPECTED_ERROR", "Unexpected error in availability calculation", e)
+    }
+
+    log("All checks passed -&gt; available")
+    return [isAvailable:true, reason:"Disponible"]
+}
+
+// =========================
+//        MAIN FLOW
+// =========================
+
+try {
+    log("=== START Availability Script ===")
+
+    String mode = (String) execution.getVariable("mode_rflow")
+    String custom = (String) execution.getVariable("horaires_personnalises")
+    log("Input vars: mode_rflow='${mode}', horaires_personnalises='${custom}'")
+
+    ZonedDateTime checkDateTime
+
+    if ("test".equals(mode) &amp;&amp; "horaires_personnalises_oui".equals(custom)) {
+
+        log("Entering TEST mode with custom schedule")
+        try {
+            int heures = Integer.parseInt((String) execution.getVariable("heures"))
+            int minutes = Integer.parseInt((String) execution.getVariable("minutes"))
+            String dayNbr = execution.getVariable("jour")
+            int dayInt = Integer.parseInt(dayNbr)
+            log("Test inputs: heures=${heures}, minutes=${minutes}, jour=${dayNbr}")
+
+            ZoneId zone
+            try {
+                String tz = (String) execution.getVariable("timezone_rflow")
+                log("Test timezone provided='${tz}', systemDefault='${ZoneId.systemDefault()}'")
+                zone = (tz ? ZoneId.of(tz) : ZoneId.systemDefault())
+                log("Resolved test ZoneId=${zone}")
+            } catch(Exception e) {
+                fail("INVALID_TIMEZONE_TEST", "Timezone provided for test mode is invalid", e)
+            }
+
+            LocalDate today = LocalDate.now(zone)
+            DayOfWeek dow = DayOfWeek.of(dayInt)
+            LocalDate date = today.with(dow)
+            log("Computed test date=${date} (dow=${dow}) in zone=${zone}")
+
+            checkDateTime = ZonedDateTime.of(date, LocalTime.of(heures, minutes), zone)
+            log("Final test checkDateTime=${checkDateTime}")
+
+        } catch(Exception e) {
+            fail("TEST_INPUT_INVALID", "Invalid test input for availability checking", e)
+        }
+
+    } else {
+        checkDateTime = ZonedDateTime.now()
+        log("Non-test mode: using now() as checkDateTime=${checkDateTime}")
+    }
+
+    def config = execution.getVariable("parsedConfig")
+    // Log a compact summary of config to avoid huge dumps
+    if (config == null) {
+        log("Config parsedConfig = null")
+    } else {
+        log("Config summary: teamTimeZoneId='${config.teamTimeZoneId}', " +
+            "workdays=${config.workdays}, " +
+            "opening=${config?.workingHours?.openingHours}, " +
+            "closing=${config?.workingHours?.closingHours}, " +
+            "recurringCount=${(config?.recurringMeetings ?: []).size()}, " +
+            "oneTimeCount=${(config?.oneTimeMeetings ?: []).size()}")
+    }
+
+    def result = calculateAvailability(config as Map, checkDateTime)
+
+    execution.setVariable("ouverture_PME", result.isAvailable.toString())
+    execution.setVariable("availabilityReason", result.reason.toString())
+
+    log("Result -&gt; isAvailable=${result.isAvailable}, reason='${result.reason}'")
+    println result
+
+    log("=== END Availability Script ===")
+} catch(BpmnError e) {
+    // Log and bubble up BPMN error (keeps BPMN boundary error behavior)
+    logErr(e.errorCode ?: "BPMN_ERROR", e.message ?: "BPMN error thrown", e)
+    throw e
+} catch(Exception e) {
+    fail("UNEXPECTED_FATAL", "Fatal unexpected error in availability script", e)
+}</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:businessRuleTask id="Activity_1xlk8ce" name="Calendrier RC" camunda:resultVariable="calendar" camunda:decisionRef="calendrier_rc" camunda:mapDecisionResult="singleResult">
+      <bpmn:incoming>Flow_131fhpz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0px8hcn</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:endEvent id="Event_1ndjzs2" name="END">
+      <bpmn:incoming>Flow_1ffbaog</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Activity_1altu4r" name="Feedback request">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="failed_exception" label="[ userFriendlyMessage ]" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="Ok" name="Ok" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_091ui30</bpmn:incoming>
+      <bpmn:outgoing>Flow_0so6w56</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_1v2ytfy" name="Classe client">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="class_client" label="Veuillez recupérer la classe du client" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="CL0" name="CL0" />
+            <camunda:value id="CL1" name="CL1" />
+            <camunda:value id="CL2" name="CL2" />
+            <camunda:value id="CL3" name="CL3" />
+            <camunda:value id="CL4" name="CL4" />
+            <camunda:value id="CL5" name="CL5" />
+            <camunda:value id="CL6" name="CL6" />
+            <camunda:value id="CL7" name="CL7" />
+            <camunda:value id="CL8" name="CL8" />
+            <camunda:value id="CL9" name="CL9" />
+            <camunda:value id="P0" name="P0" />
+            <camunda:value id="P1" name="P1" />
+            <camunda:value id="P2" name="P2" />
+            <camunda:value id="P3" name="P3" />
+            <camunda:value id="P5" name="P5" />
+            <camunda:value id="P6" name="P6" />
+            <camunda:value id="X1" name="Vide/Autre" />
+            <camunda:value id="X2" name="Non applicable" />
+            <camunda:value id="X3" name="Résilié" />
+            <camunda:value id="X4" name="Potentiel intermédiaire" />
+            <camunda:value id="X5" name="Potentiel secondaire" />
+          </camunda:formField>
+        </camunda:formData>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="GROOVY">// Helper pour transformer une valeur manquante/vidée en "N/A"
+def safeOrNA = { v -&gt;
+  if (v == null) return "N/A"
+  def s = v.toString().trim()
+  return s ? s : "N/A"
+}
+
+def fm01_ticket= execution.getVariable("fm01_ticket")
+
+execution.setVariable("fm01_ticket",  safeOrNA(fm01_ticket))</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1uz5if5</bpmn:incoming>
+      <bpmn:outgoing>Flow_0zcwcl3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:startEvent id="StartEvent_1" name="START">
+      <bpmn:outgoing>Flow_1uz5if5</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Event_034jyq3" name="END">
+      <bpmn:incoming>Flow_0iwqlea</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="Event_09nnuyv" name="MANUAL_DISPATCH">
+      <bpmn:outgoing>Flow_091ui30</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_18bvsfm" name="MANUAL_DISPATCH" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gateway_1tcjw8d">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="groovy">def action= execution.getVariable('action') as String
+
+def route = execution.getVariable('route') as String
+
+def map = [
+  'rc_pme_nursering': 'RC PME Nursering',
+  'rc_client_pme': 'RC Client PME',
+  'pole_mp3': 'POLE MP 3',
+  'porto': 'BTE_TRF_RCPME',
+  'nantes': 'Nantes'
+]
+
+
+route = map[route ] ?: route 
+
+execution.setVariable('route', route)</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1fo58i7</bpmn:incoming>
+      <bpmn:incoming>Flow_0a2kpph</bpmn:incoming>
+      <bpmn:outgoing>Flow_0iwqlea</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Activity_043bqei" name="Dispatch Mano [ Choix Destination ]">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="route" label="Veuillez selectionnez le transfert à chaud a faire" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="porto" name="Porto" />
+            <camunda:value id="nantes" name="Nantes" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0rfzn51</bpmn:incoming>
+      <bpmn:outgoing>Flow_0a2kpph</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_0mjq6ml" name="Dispatch Mano [ Choix Destination ]">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="route" label="Veuillez selectionnez le transfert à froid a faire" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="rc_pme_nursering" name="RC PME Nursering" />
+            <camunda:value id="rc_client_pme" name="RC Client PME" />
+            <camunda:value id="pole_mp3" name="POLE MP3" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0rjfev6</bpmn:incoming>
+      <bpmn:outgoing>Flow_1fo58i7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_0k84epg" name="action?">
+      <bpmn:incoming>Flow_09lwn38</bpmn:incoming>
+      <bpmn:outgoing>Flow_0rfzn51</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0rjfev6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Activity_13hjq1x" name="Dispatch Mano [ Choix Action ]">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="action" label="Veuillez selectionnez l&#39;action de dispatch a faire" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="transfert" name="Transfert à chaud" />
+            <camunda:value id="request_sfa" name="Transfert à froid" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0so6w56</bpmn:incoming>
+      <bpmn:outgoing>Flow_09lwn38</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="Event_0avxk74" attachedToRef="Activity_1ljqpwi">
+      <bpmn:outgoing>Flow_1q04u7f</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_1kblk4d" />
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="Event_1a36oy4" attachedToRef="Activity_08uvtsz">
+      <bpmn:outgoing>Flow_072j53q</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_03o9q5g" />
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="Event_0qs30d1" attachedToRef="Activity_0sqnyyr">
+      <bpmn:outgoing>Flow_1qt8qi6</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_053o9jv" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="Flow_0zcwcl3" sourceRef="Activity_1v2ytfy" targetRef="Event_1r6b7v8" />
+    <bpmn:sequenceFlow id="Flow_131fhpz" sourceRef="Event_147iazq" targetRef="Activity_1xlk8ce" />
+    <bpmn:sequenceFlow id="Flow_1nm9jxa" sourceRef="Activity_1ymjg62" targetRef="Event_1lz4te1" />
+    <bpmn:sequenceFlow id="Flow_0qtnn2e" sourceRef="Gateway_1hpi34x" targetRef="Activity_1ymjg62" />
+    <bpmn:sequenceFlow id="Flow_1q04u7f" sourceRef="Event_0avxk74" targetRef="Gateway_1hpi34x" />
+    <bpmn:sequenceFlow id="Flow_072j53q" name="En cas d&#39;erreur sur la dmn" sourceRef="Event_1a36oy4" targetRef="Gateway_1hpi34x" />
+    <bpmn:sequenceFlow id="Flow_1qt8qi6" name="En cas d&#39;erreur sur le script" sourceRef="Event_0qs30d1" targetRef="Gateway_1hpi34x" />
+    <bpmn:sequenceFlow id="Flow_1dku801" sourceRef="Activity_1ljqpwi" targetRef="Activity_08uvtsz" />
+    <bpmn:sequenceFlow id="Flow_1ffbaog" sourceRef="Activity_08uvtsz" targetRef="Event_1ndjzs2" />
+    <bpmn:sequenceFlow id="Flow_0px8hcn" sourceRef="Activity_1xlk8ce" targetRef="Activity_0sqnyyr" />
+    <bpmn:sequenceFlow id="Flow_1og50hh" sourceRef="Activity_0sqnyyr" targetRef="Activity_1ljqpwi" />
+    <bpmn:sequenceFlow id="Flow_091ui30" sourceRef="Event_09nnuyv" targetRef="Activity_1altu4r" />
+    <bpmn:sequenceFlow id="Flow_0so6w56" sourceRef="Activity_1altu4r" targetRef="Activity_13hjq1x" />
+    <bpmn:sequenceFlow id="Flow_1uz5if5" sourceRef="StartEvent_1" targetRef="Activity_1v2ytfy" />
+    <bpmn:sequenceFlow id="Flow_0iwqlea" sourceRef="Gateway_1tcjw8d" targetRef="Event_034jyq3" />
+    <bpmn:sequenceFlow id="Flow_0a2kpph" sourceRef="Activity_043bqei" targetRef="Gateway_1tcjw8d" />
+    <bpmn:sequenceFlow id="Flow_1fo58i7" sourceRef="Activity_0mjq6ml" targetRef="Gateway_1tcjw8d" />
+    <bpmn:sequenceFlow id="Flow_0rfzn51" name="transfert" sourceRef="Gateway_0k84epg" targetRef="Activity_043bqei">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{action== 'transfert'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0rjfev6" name="request sfa" sourceRef="Gateway_0k84epg" targetRef="Activity_0mjq6ml">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{action== 'request_sfa'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_09lwn38" sourceRef="Activity_13hjq1x" targetRef="Gateway_0k84epg" />
+  </bpmn:process>
+  <bpmn:message id="Message_3636nlk" name="Message_3636nlk" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0zfhn24">
+      <bpmndi:BPMNShape id="Participant_0p5mzbv_di" bpmnElement="Participant_0p5mzbv" isHorizontal="true">
+        <dc:Bounds x="155" y="77" width="1720" height="1175" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0kyqf4g_di" bpmnElement="Lane_0kyqf4g" isHorizontal="true">
+        <dc:Bounds x="185" y="77" width="1690" height="565" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0vp5e4m_di" bpmnElement="Lane_0vp5e4m" isHorizontal="true">
+        <dc:Bounds x="185" y="642" width="1690" height="610" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1w0frc8_di" bpmnElement="Event_1r6b7v8">
+        <dc:Bounds x="637" y="864" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="611" y="907" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_17cpka7_di" bpmnElement="Event_147iazq">
+        <dc:Bounds x="338" y="146" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="312" y="189" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0girste_di" bpmnElement="Event_1lz4te1">
+        <dc:Bounds x="987" y="559" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="963" y="602" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_01sye7k_di" bpmnElement="Activity_1ymjg62">
+        <dc:Bounds x="955" y="407" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1hpi34x_di" bpmnElement="Gateway_1hpi34x" isMarkerVisible="true">
+        <dc:Bounds x="980" y="322" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_08uvtsz_di" bpmnElement="Activity_08uvtsz" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="1245" y="124" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1n8dbf5_di" bpmnElement="Activity_0sqnyyr">
+        <dc:Bounds x="695" y="124" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ljqpwi_di" bpmnElement="Activity_1ljqpwi">
+        <dc:Bounds x="955" y="124" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1gkf62g_di" bpmnElement="Activity_1xlk8ce">
+        <dc:Bounds x="495" y="124" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ndjzs2_di" bpmnElement="Event_1ndjzs2">
+        <dc:Bounds x="1577" y="146" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1583" y="189" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1altu4r_di" bpmnElement="Activity_1altu4r">
+        <dc:Bounds x="415" y="1052" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1v2ytfy_di" bpmnElement="Activity_1v2ytfy" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="415" y="842" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="257" y="864" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="257" y="907" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_034jyq3_di" bpmnElement="Event_034jyq3">
+        <dc:Bounds x="1577" y="1074" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1583" y="1117" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1xg1c03_di" bpmnElement="Event_09nnuyv">
+        <dc:Bounds x="267" y="1074" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="243" y="1117" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1kq8bya" bpmnElement="Gateway_1tcjw8d" isMarkerVisible="true" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="1335" y="1067" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1pv5h1n" bpmnElement="Activity_043bqei" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="1045" y="992" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_167diel" bpmnElement="Activity_0mjq6ml" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="1045" y="1142" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_03175s3" bpmnElement="Gateway_0k84epg" isMarkerVisible="true" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="930" y="1067" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="990" y="1085" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_00mgvcq" bpmnElement="Activity_13hjq1x" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="765" y="1052" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1qv02vx_di" bpmnElement="Event_0avxk74">
+        <dc:Bounds x="987" y="186" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1a36oy4_di" bpmnElement="Event_1a36oy4" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <dc:Bounds x="1277" y="186" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0hn3u03_di" bpmnElement="Event_0qs30d1">
+        <dc:Bounds x="727" y="186" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0zcwcl3_di" bpmnElement="Flow_0zcwcl3">
+        <di:waypoint x="515" y="882" />
+        <di:waypoint x="637" y="882" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_131fhpz_di" bpmnElement="Flow_131fhpz">
+        <di:waypoint x="374" y="164" />
+        <di:waypoint x="495" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1nm9jxa_di" bpmnElement="Flow_1nm9jxa">
+        <di:waypoint x="1005" y="487" />
+        <di:waypoint x="1005" y="559" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qtnn2e_di" bpmnElement="Flow_0qtnn2e">
+        <di:waypoint x="1005" y="372" />
+        <di:waypoint x="1005" y="407" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1q04u7f_di" bpmnElement="Flow_1q04u7f">
+        <di:waypoint x="1005" y="222" />
+        <di:waypoint x="1005" y="322" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_072j53q_di" bpmnElement="Flow_072j53q">
+        <di:waypoint x="1295" y="222" />
+        <di:waypoint x="1295" y="347" />
+        <di:waypoint x="1030" y="347" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1207" y="313" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qt8qi6_di" bpmnElement="Flow_1qt8qi6">
+        <di:waypoint x="745" y="222" />
+        <di:waypoint x="745" y="347" />
+        <di:waypoint x="980" y="347" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="757" y="313" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1dku801_di" bpmnElement="Flow_1dku801">
+        <di:waypoint x="1055" y="164" />
+        <di:waypoint x="1245" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ffbaog_di" bpmnElement="Flow_1ffbaog">
+        <di:waypoint x="1345" y="164" />
+        <di:waypoint x="1577" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0px8hcn_di" bpmnElement="Flow_0px8hcn">
+        <di:waypoint x="595" y="164" />
+        <di:waypoint x="695" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1og50hh_di" bpmnElement="Flow_1og50hh">
+        <di:waypoint x="795" y="164" />
+        <di:waypoint x="955" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_091ui30_di" bpmnElement="Flow_091ui30">
+        <di:waypoint x="303" y="1092" />
+        <di:waypoint x="415" y="1092" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0so6w56_di" bpmnElement="Flow_0so6w56">
+        <di:waypoint x="515" y="1092" />
+        <di:waypoint x="765" y="1092" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1uz5if5_di" bpmnElement="Flow_1uz5if5">
+        <di:waypoint x="293" y="882" />
+        <di:waypoint x="415" y="882" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0iwqlea_di" bpmnElement="Flow_0iwqlea">
+        <di:waypoint x="1385" y="1092" />
+        <di:waypoint x="1577" y="1092" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1wsldrw" bpmnElement="Flow_0a2kpph" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <di:waypoint x="1145" y="1032" />
+        <di:waypoint x="1360" y="1032" />
+        <di:waypoint x="1360" y="1067" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_0zelg1b" bpmnElement="Flow_1fo58i7" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <di:waypoint x="1145" y="1182" />
+        <di:waypoint x="1360" y="1182" />
+        <di:waypoint x="1360" y="1117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_0p4fv9j" bpmnElement="Flow_0rfzn51" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <di:waypoint x="955" y="1067" />
+        <di:waypoint x="955" y="1032" />
+        <di:waypoint x="1045" y="1032" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="979" y="1015" width="41" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1ufmhvz" bpmnElement="Flow_0rjfev6" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <di:waypoint x="955" y="1117" />
+        <di:waypoint x="955" y="1182" />
+        <di:waypoint x="1045" y="1182" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="978" y="1164" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1bvfdat" bpmnElement="Flow_09lwn38" bioc:stroke="rgb(229, 57, 53)" bioc:fill="rgb(255, 205, 210)">
+        <di:waypoint x="865" y="1092" />
+        <di:waypoint x="930" y="1092" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_05o1o4y_di" bpmnElement="Association_05o1o4y">
+        <di:waypoint x="1296" y="222" />
+        <di:waypoint x="1308" y="460" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_09s6rnl_di" bpmnElement="Association_09s6rnl">
+        <di:waypoint x="735" y="219" />
+        <di:waypoint x="630" y="374" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_1iyzi0h_di" bpmnElement="TextAnnotation_1iyzi0h">
+        <dc:Bounds x="1230" y="460" width="580" height="138" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0k4lawf_di" bpmnElement="TextAnnotation_0k4lawf">
+        <dc:Bounds x="380" y="380" width="500" height="183" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

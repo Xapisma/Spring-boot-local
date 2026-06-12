@@ -1,0 +1,3227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="histo_auto" name=" Matrice Historisation Auto 19-12-2025" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="4.2.0">
+  <decision id="histo_auto_ctc_sfa" name="Historisation Auto">
+    <decisionTable id="DecisionTable_1b57nrf" hitPolicy="FIRST" biodi:annotationsWidth="624">
+      <input id="InputClause_08vqzyr" label="CANAL" camunda:inputVariable="note_call">
+        <inputExpression id="LiteralExpression_199mwvf" typeRef="string">
+          <text>note_call</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_0vzxbpr">
+          <text>"NONE","IN","OUT","CLIENT_REPLY"</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_0d56nd3" label="UNIVERS" biodi:width="150" camunda:inputVariable="diag_type">
+        <inputExpression id="LiteralExpression_1inle5k" typeRef="string">
+          <text>diag_type</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_0bw8msl">
+          <text>"fixe","mobile","rc"</text>
+        </inputValues>
+      </input>
+      <input id="Input_1" label="RAISON" camunda:inputVariable="baton_raison">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text>baton_raison</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_0nan1z6">
+          <text>"Actes administratifs","Actes SAV","Actes non-aboutis","Actes hors périmètre","Tous Ambassadeurs","Actes techniques"</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_1bvwjr9" label="THEME" biodi:width="257" camunda:inputVariable="baton_theme">
+        <inputExpression id="LiteralExpression_19128xn" typeRef="string">
+          <text>baton_theme</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_1dql8ep">
+          <text>"Facturation / Paiements","Actions sur la ligne / Demande d'informations","Problèmes à l'activation","Suivi consommation","Connexion à l'espace client","Autres demandes","Redirection vers DEVCLI","Echec transfert DEVCLI","Gestion SIM / E SIM et codes"</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_0hefugn" label="MOTIF 1" camunda:inputVariable="baton_motif_1">
+        <inputExpression id="LiteralExpression_10ceud0" typeRef="string">
+          <text>baton_motif_1</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_0m83g7p">
+          <text>"Gestion des factures","Gestion et suivi des paiements","Moratoire","Réclamation facture","Hausse tarifaire","Demande de GC","Gestion des restrictions / suspensions","Suspension Temporaire","Résiliation / RIO","Changement de n°","Information /modif d'offre /service","Migration GP","Négociation de Contrat","porta entrante","sans portabilité","Envoi d'une SIM / eSIM","Transferer /Convertir eSIM (TC)","Replace SIM / eSIM","Utiliser une eSIM","Code denetlockage /desimlockage","Code RIO","Code PIN/PUK","Etat de la consommation","Gestion des alertes","Déblocage des utilisateurs","1ere connexion EG","Problème de LOGIN","Problème de MDP","Compte désactivé / inactif","NRJ HS","Modification du LOGIN ou du MDP","Modifications administratives","Renouvellement de mobile","Suivi commande","Gestion des comptes / profils / périmètres","Autres demandes"</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_1cs0db4" label="MOTIF 2" camunda:inputVariable="baton_motif_2">
+        <inputExpression id="LiteralExpression_0frnhex" typeRef="string">
+          <text>baton_motif_2</text>
+        </inputExpression>
+        <inputValues id="UnaryTests_1huyt65">
+          <text>"Gestion ligne - Mise en place de restriction","Gestion ligne - Levée de restriction","Levée Restriction","Levée restriction","Admin - Modifications RIB"</text>
+        </inputValues>
+      </input>
+      <output id="OutputClause_1at7r3c" label="CANAL" name="callLoggingChannel" typeRef="string">
+        <outputValues id="UnaryTests_1bzelh9">
+          <text>"INCOMING_CALL","OUTGOING_CALL"</text>
+        </outputValues>
+      </output>
+      <output id="Output_1" label="RAISON CTC" name="callLoggingReason" typeRef="string" biodi:width="192">
+        <outputValues id="UnaryTests_0wsh0fp">
+          <text>"427","450","459","545","546","537"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_0uclze6" label="SOUS RAISON CTC" name="callLoggingSubReason" typeRef="string">
+        <outputValues id="UnaryTests_0vxdo56">
+          <text>"585","579","580","641","581","582","583","584","670","585","586","587","588","589","590","591","592","593","594","669","608","595","596","597","598","640","599","600","601","602","603","604"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_1rab9xw" label="COMMENTAIRE CTC" name="callLoggingComment" typeRef="string">
+        <outputValues id="UnaryTests_1qx2v0i">
+          <text>"Erreur dans l'automatisation du bâtonnage Contact : merci de qualifier correctement le batonnage et de faire un Feedback RFlow","-"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_1myc2wq" label="THEME SFA" name="histo_sfa_theme" typeRef="string">
+        <outputValues id="UnaryTests_14t1ox3">
+          <text>"Facturation","Aide et Contact","Commandes","Gestion Administrative","Réclamation","Résiliation"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_155lu67" label="MOTIF SFA" name="histo_sfa_motif" typeRef="string">
+        <outputValues id="UnaryTests_09h9vs1">
+          <text>"Accompagnement client","Demande codes RIO","Demande d'informations","Equipement","Espace Client","Facture","Intention","Migration vers GP avec frais","Modification Ligne","Modification Administratives","Porta. Commande","Services","SIM","Création"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_0h0kiap" label="SOUS MOTIF SFA" name="histo_sfa_sous_motif" typeRef="string">
+        <outputValues id="UnaryTests_0m2lwjf">
+          <text>"Accès espace client","Augmentation tarifaire","Communications","Contrat/DFE/forfait","Coordonnées bancaires société","Equipements","Explication facture","Information - Accompagnement","Levée de restriction","Mise en place de restriction","Modification services","non renseigné","Offres et services","Redirection vers DEVCLI","Référence client facturation","Replace SIM/ESIM","Suivi de résiliation","Suivi règlement","Souscrire offre","Recouvrement"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_11ribkg" label="TYPE SFA" name="histo_sfa_type" typeRef="string">
+        <outputValues id="UnaryTests_169pjwt">
+          <text>"Client"</text>
+        </outputValues>
+      </output>
+      <output id="OutputClause_0fo807h" label="FILE SFA" name="histo_sfa_file" typeRef="string">
+        <outputValues id="UnaryTests_0zfx6gt">
+          <text>"NON"</text>
+        </outputValues>
+      </output>
+      <rule id="DecisionRule_18awkrj">
+        <description>Actes administratifs ; Facture - Information / Récupération</description>
+        <inputEntry id="UnaryTests_171oihq">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_04nc04x">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08vouc2">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1lb7iiy">
+          <text>"Facturation / Paiements"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0w903hx">
+          <text>"Gestion des factures"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1f8nrtz">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1g02bvc">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16hdoa7">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0v1w92u">
+          <text>"583"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ony6q7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1eayvow">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1azgmuq">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mdpeq4">
+          <text>"Explication facture"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0knv5xg">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0k2ae3m">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0nvfzmy">
+        <description>Actes administratifs ; Facture - Information / Récupération</description>
+        <inputEntry id="UnaryTests_1j93au2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0sab1cx">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mrfry9">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0tq41v3">
+          <text>"Facturation / Paiements"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0dwnqah">
+          <text>"Gestion et suivi des paiements"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1wyxtpw">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0dyj16p">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00zjmoi">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1eyzzd9">
+          <text>"583"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0j94hwd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1i2uzto">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1v81xaa">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0w9forg">
+          <text>"Recouvrement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_17tbqff">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rb4cqh">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0w8aw25">
+        <description>Actes administratifs ; Facture - Suivi / Gestion des paiements</description>
+        <inputEntry id="UnaryTests_1jiyulo">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qix6x1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1pdjai3">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0so0si8">
+          <text>"Facturation / Paiements"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gxi20o">
+          <text>"Moratoire"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_15v1cko">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ni46b5">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1efefh5">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_14iqmg3">
+          <text>"585"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_004iq0j">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qj85wt">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1r56k2p">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0avha4k">
+          <text>"Recouvrement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kkuoxz">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mewtj1">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_00ejt8r">
+        <description>Actes administratifs ; Facture - Réclamation / GC</description>
+        <inputEntry id="UnaryTests_1t5068z">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0k5o0kr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1smbk1s">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_06gp047">
+          <text>"Facturation / Paiements"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_00ekp2i">
+          <text>"Réclamation facture","Demande de GC"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1lhnbdd">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0nocsm5">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0itddoj">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06n139q">
+          <text>"584"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1wtqoxu">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0hkg0cz">
+          <text>"Réclamation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rvzh4m">
+          <text>"Facture"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0l9atme">
+          <text>"Offres et services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00nskhu">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1pwjuua">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0itmfqd">
+        <description>Actes administratifs ; Facture - Réclamation hausse tarifaire</description>
+        <inputEntry id="UnaryTests_1tr3p9t">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ppwepp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01rk9ou">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1cv2yqe">
+          <text>"Facturation / Paiements"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0aeorvs">
+          <text>"Hausse tarifaire"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1rfxzne">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0rdqi8k">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06iqvla">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08h2ngc">
+          <text>"670"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08hfh4u">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0uxc4kv">
+          <text>"Réclamation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nnpnln">
+          <text>"Facture"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07z238j">
+          <text>"Offres et services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_093xhft">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0br7a77">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1wqyhdb">
+        <description>Actes administratifs ; Gestion ligne - Levée de restriction</description>
+        <inputEntry id="UnaryTests_008uq4t">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1j9anrd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ccopyq">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1rz9f4k">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vmemf5">
+          <text>"Gestion des restrictions / suspensions"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vkygpe">
+          <text>"Levée des restrictions"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ivjojt">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1m7a5qm">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ltbobh">
+          <text>"590"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0yahjln">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xbcyii">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1pajsfa">
+          <text>"Modification Ligne"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nski5k">
+          <text>"Levée de restriction"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1dmdepj">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nes9zf">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1risury">
+        <description>Actes administratifs ; Gestion ligne - Mise en place de restriction</description>
+        <inputEntry id="UnaryTests_1lvc7fe">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bjao44">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0x8jf9l">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1y216en">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ti6grd">
+          <text>"Gestion des restrictions / suspensions"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0svgbze">
+          <text>"Mise en place de restriction"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0jcnays">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rjz5ue">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1v39gwh">
+          <text>"592"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0en4om0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_068rszc">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1f7ye5l">
+          <text>"Modification Ligne"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1p3lbru">
+          <text>"Mise en place de restriction"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qatzt3">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1lwj1yk">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0bl0p4j">
+        <description>Actes administratifs ; Gestion ligne - Contrat</description>
+        <inputEntry id="UnaryTests_1ekyj9x">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01axx44">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ixt386">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ig1hit">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08t2xpi">
+          <text>"Suspension Temporaire","Changement de n°","Négociation de Contrat"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0fk3pa6">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0x04pjc">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_177m2ek">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1koe0hb">
+          <text>"589"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07wwe5s">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1gtt866">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0eme8ze">
+          <text>"Modification Ligne"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1shqyaf">
+          <text>"Contrat/DFE/forfait"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ysdo6m">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1pcz3b0">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1trs902">
+        <description>Actes administratifs ; Gestion des codes - RIO</description>
+        <inputEntry id="UnaryTests_0ujej3h">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0q7452y">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a6upne">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0fh5rj3">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0azxlfv">
+          <text>"Résiliation / RIO"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yjo3pq">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ssp8qw">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_072hj0x">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0atzgbt">
+          <text>"588"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0l872v7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02iixrd">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_003wkdh">
+          <text>"Demande codes RIO"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0tt5ge0">
+          <text>"non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1iselxc">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00fwnqj">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_05cu30a">
+        <description>Actes administratifs ; Offres / Services - Information usage national</description>
+        <inputEntry id="UnaryTests_0xbma17">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1kqulhe">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_115k8mm">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_144c96v">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_068f6zh">
+          <text>"Information /modif d'offre /service"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1uoduos">
+          <text>"Informations offre national"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1jm560c">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1se92sf">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1bo9q5i">
+          <text>"596"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1l7aym2">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0tlgwxk">
+          <text>"Commandes"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19v1jr1">
+          <text>"Services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ftjr5n">
+          <text>"Modification services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1d3bnlz">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_063e97p">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1puorcp">
+        <description>Actes administratifs ; Offres / Services - Ajout / Suppression d'option</description>
+        <inputEntry id="UnaryTests_1y06e39">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_13p66aa">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_106dh4h">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0r34ykv">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1e70qqz">
+          <text>"Information /modif d'offre /service"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1a1wokg">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_051o9ur">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_04t7fl1">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1lnfwzk">
+          <text>"595"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0tgck1s">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1koaf2t">
+          <text>"Commandes"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12o78kb">
+          <text>"Services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0emw8jh">
+          <text>"Modification services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0xvhgxv">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0x7hflp">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0x1axiq">
+        <description>Actes administratifs ; Gestion ligne - Migration GP</description>
+        <inputEntry id="UnaryTests_1kfmj0d">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1w4h3c8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10w9kwl">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1814my4">
+          <text>"Actions sur la ligne / Demande d'informations"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ie0hog">
+          <text>"Migration GP"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1htw8tq">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1vqnjw6">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vwd6dp">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rj7owe">
+          <text>"591"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vsdpif">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1rv3fez">
+          <text>"Résiliation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1j79wch">
+          <text>"Migration vers GP avec frais"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0q3tce0">
+          <text>"non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09vwtg1">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0q1bjya">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0ool0p7">
+        <description>Actes administratifs ; Gestion ligne - Portabilité entrante</description>
+        <inputEntry id="UnaryTests_1gzq76u">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_020cyrw">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_05gbjmo">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jve83f">
+          <text>"Problèmes à l'activation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10sx57s">
+          <text>"porta entrante"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_139pjlx">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_11hlmzv">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e47po7">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1v4cg2l">
+          <text>"593"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1rgsruk">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jv4p9k">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jk5m3r">
+          <text>"Espace Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mw6swv">
+          <text>"Information - Accompagnement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0n8i4id">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0knkv1z">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0yfywte">
+        <description>Actes administratifs ; Gestion ligne - Résiliation / portabilité sortante</description>
+        <inputEntry id="UnaryTests_1ad153n">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xxm1wu">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1rm7akm">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19di8bf">
+          <text>"Problèmes à l'activation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1hn9m5n">
+          <text>"sans portabilité"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0kzk2e2">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0n3l7yf">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1sqqkag">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0h6y3zk">
+          <text>"594"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_002mbq7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_14j9aq4">
+          <text>"Résiliation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01o7cs1">
+          <text>"Demande d'informations"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mco359">
+          <text>"Suivi de résiliation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_013lzrk">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kg6pb7">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1a2sie0">
+        <description>Actes administratifs ; SIM - Envoi eSIM</description>
+        <inputEntry id="UnaryTests_0w5buxg">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ks5ev1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0kiwt9n">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_00qna2t">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_13pr12j">
+          <text>"Envoi d'une SIM / eSIM"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1i09c6b">
+          <text>"Envoi d'une eSIM"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0jbk01k">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1c2r9fi">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0c0a57n">
+          <text>"599"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1j5plv5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qy65w9">
+          <text>"Commandes"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xvenoq">
+          <text>"Carte SIM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00saj1s">
+          <text>"Non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0c9deno">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09pazhi">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1uiu5jl">
+        <description>Actes administratifs ; SIM - Envoi SIM</description>
+        <inputEntry id="UnaryTests_1nlu38j">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0w36who">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_06ikokc">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yuado0">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_17fjnin">
+          <text>"Envoi d'une SIM / eSIM"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1tduow1">
+          <text>"Envoi d'une SIM"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0yedzlx">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0114ttp">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_04gt0qy">
+          <text>"600"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05xcf7l">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ciyd0a">
+          <text>"Commandes"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1abes5q">
+          <text>"Carte SIM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rwx5w1">
+          <text>"Non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07nfa9e">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1td2u8o">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0o6zl2i">
+        <description>Actes administratifs ; SIM - Gestion eSIM</description>
+        <inputEntry id="UnaryTests_02v6pf5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_154eqi4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1wp0c31">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0owkruy">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1w56uxn">
+          <text>"Transferer /Convertir eSIM (TC)","Utiliser une eSIM"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_03a1y5i">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_13l77m6">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0nn28bh">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05ijr27">
+          <text>"601"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05jscvd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1uf10zr">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1tea521">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09p8ojx">
+          <text>"Equipements"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0p3i0e4">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1s6hib3">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1on7bs1">
+        <description>Actes administratifs ; SIM - Replace SIM</description>
+        <inputEntry id="UnaryTests_1st5xma">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1fiv1hy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0iobvyw">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ntvqd2">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r8d4se">
+          <text>"Replace SIM / eSIM"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_101ysnz">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0pajy3w">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ozrc3y">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0upkkzv">
+          <text>"602"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01jhw4x">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0s92z3o">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kche26">
+          <text>"Modification Ligne"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0eqprsy">
+          <text>"Replace SIM/ESIM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1k6aeck">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mh79i0">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_18l2h9p">
+        <description>Actes administratifs ; Gestion des codes - Denetlockage / Desimlockage</description>
+        <inputEntry id="UnaryTests_10p4jkz">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_16bdqsu">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gd2ypt">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1m7rbcu">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0574xum">
+          <text>"Code denetlockage /desimlockage"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ak65sd">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1rkbwbk">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08zoc3x">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_10afu77">
+          <text>"586"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_13k7ki3">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08oveez">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1yspjlu">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0lq2p78">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1cxrpqj">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vz1vtg">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0i5o5ac">
+        <description>Actes administratifs ; Gestion des codes - RIO</description>
+        <inputEntry id="UnaryTests_1wfb8re">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1x8s2vw">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yh3pvo">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0cdt7l7">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1f3ai33">
+          <text>"Code RIO"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1kg7viy">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0s49wru">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1kaw28y">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jp0yad">
+          <text>"588"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0wg4lus">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jm64ju">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0z9n6e7">
+          <text>"Demande codes RIO"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ywd3z8">
+          <text>"non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1khr9t4">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0t2eonw">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0p2gfrs">
+        <description>Actes administratifs ; Gestion des codes - PIN/ PUK</description>
+        <inputEntry id="UnaryTests_0yig5bl">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11zpvor">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gshueu">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_03d7h9j">
+          <text>"Gestion SIM / E SIM et codes"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_090verd">
+          <text>"Code PIN/PUK"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1nbpofo">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_13ohxvy">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_137vegc">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0dfy77n">
+          <text>"587"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_033vw3q">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ly3mkp">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1anh6wg">
+          <text>"Espace Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1pmxc7m">
+          <text>"Information - Accompagnement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03xeqcb">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1sts7u3">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1xdguoj">
+        <description>Actes administratifs ; Suivi conso - Etat des consommations</description>
+        <inputEntry id="UnaryTests_1bzq8ot">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1v3khgz">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18it4kb">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0wk2iri">
+          <text>"Suivi consommation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_02hoyq0">
+          <text>"Etat de la consommation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ntjyst">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_029pqge">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0zuzll4">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ggcf29">
+          <text>"603"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1tny36g">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1teh524">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0nvj85m">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0cquq99">
+          <text>"Communications"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1a69kfd">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0xx29zd">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1077k3t">
+        <description>Actes administratifs ; Suivi conso - Gestion des alertes / utilisateurs</description>
+        <inputEntry id="UnaryTests_1dsup83">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gt3l0g">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0j6e2i7">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1gbmvbw">
+          <text>"Suivi consommation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1bys4wy">
+          <text>"Gestion des alertes","Déblocage des utilisateurs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1gjdm43">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_12l6o7u">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1lmat9p">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_14tygu5">
+          <text>"604"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jo70ye">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rspmoa">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0sg72g6">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mmmp9q">
+          <text>"Offres et services"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1wk1ap0">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_049hruz">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_00ee43b">
+        <description>Actes administratifs ; Espace client - Accès</description>
+        <inputEntry id="UnaryTests_06ujy5m">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1a2uae5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ywspcu">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19j1ncv">
+          <text>"Connexion à l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ojf8hv">
+          <text>"1ere connexion EG","Problème de LOGIN","Problème de MDP","Compte désactivé / inactif","NRJ HS"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0zejjst">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0nztdpa">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1i4bmk5">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0per4wf">
+          <text>"581"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0drclc8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_00mf5pm">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ll1o7s">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ktkg6f">
+          <text>"Accès espace client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_128sdra">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1m040ua">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0td36h5">
+        <description>Actes administratifs ; Espace client - Modification administrative</description>
+        <inputEntry id="UnaryTests_1e6c1iy">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1plhy6t">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08w3gp8">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19oonf6">
+          <text>"Connexion à l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ad98m8">
+          <text>"Modifications administratives"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0corgnr">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0lkjztx">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ax2jtp">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12p9mzf">
+          <text>"581"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1o482jq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ajyc3c">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0eszjm7">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08m2egd">
+          <text>"Accès espace client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1r335x6">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ptwdwz">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_11nf43m">
+        <description>Actes administratifs ; Espace client - Modification de compte/profil/périmètre</description>
+        <inputEntry id="UnaryTests_1kgnr5c">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1cf9qzt">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1a70r2c">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1fi4uat">
+          <text>"Connexion à l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1orsnsq">
+          <text>"Modification du LOGIN ou du MDP"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xqn6ni">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_01xfmft">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19iopoz">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19bfh7b">
+          <text>"582"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02zjdlm">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0cumhe3">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16ykwxr">
+          <text>"Espace Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_181643h">
+          <text>"Information - Accompagnement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1luz021">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e0xvar">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1nbx4nl">
+        <description>Actes administratifs ; Admin - Modification RIB</description>
+        <inputEntry id="UnaryTests_1n6fs0m">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yitf8g">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19ife7v">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1j0wtyp">
+          <text>"Actes admins depuis l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_02556fi">
+          <text>"Modifications administratives"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0y1jzw9">
+          <text>"Modifications bancaires"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1am2kra">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0hn7cd5">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0oewu27">
+          <text>"579"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qnthrm">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_051ami4">
+          <text>"Facturation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jh698e">
+          <text>"Modifications Administratives"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1csv99x">
+          <text>"Coordonnées bancaires société"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0l8ygrv">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0735huu">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1oru86l">
+        <description>Actes administratifs ; Gestion ligne - Contrat</description>
+        <inputEntry id="UnaryTests_1tju0ra">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1a6g46m">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bcojoa">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0pysg9n">
+          <text>"Actes admins depuis l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0l5p262">
+          <text>"Modifications administratives"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0768vov">
+          <text>"Transfert de propriété"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0f4jj9y">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05jasnb">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0n0p6rk">
+          <text>"589"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rmwed8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1c5mqjv">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_11t9xxi">
+          <text>"Transfert de propriété"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07nu212">
+          <text>"non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09se9xq">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_13wn32b">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1lutzv2">
+        <description>Actes administratifs ; Admin - Modifications coordonnées</description>
+        <inputEntry id="UnaryTests_1h0vvwd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1haq5oo">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19ydbn6">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11owug8">
+          <text>"Actes admins depuis l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1628e48">
+          <text>"Modifications administratives"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0y6z16t">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_12u4830">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_165ywoi">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0lwq13e">
+          <text>"580"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ef9j1a">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nsx9aa">
+          <text>"Facturation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jcnfym">
+          <text>"Modifications Administratives"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15crk7i">
+          <text>"Référence client facturation"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06xtbga">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0i8t51a">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_19phpvm">
+        <description>Actes administratifs ; Offres / Services - Renouvellement de mobile</description>
+        <inputEntry id="UnaryTests_0z9y5pp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0w8ns3h">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1gyf6rf">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0x6kgg5">
+          <text>"Renouvellement/suivi de commande &amp; portabilité"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12ymfpq">
+          <text>"Renouvellement de mobile","Suivi commande"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_15ai6d2">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1w05itf">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1or6f93">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0oh6qs1">
+          <text>"598"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1dwflgy">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06amcif">
+          <text>"Commandes"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qmeog4">
+          <text>"Equipement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kr8zkm">
+          <text>"non renseigné"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0u0g2tm">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1k94doc">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1uf0rdd">
+        <description>Actes administratifs ; Espace client - Accès</description>
+        <inputEntry id="UnaryTests_12zqebt">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1pvb2f1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11l29xm">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0uh6c0c">
+          <text>"Renouvellement/suivi de commande &amp; portabilité"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0s4mtf3">
+          <text>"NRJ HS"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qu08rp">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0195y0y">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1wxdv89">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0y1gpyu">
+          <text>"581"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jb8evl">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1phz5af">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_122u2ie">
+          <text>"Accompagnement client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0029pn8">
+          <text>"Accès espace client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qhm8kb">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1533hx3">
+          <text>"Client"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0w75pz1">
+        <description>Actes administratifs ; Espace client - Modification de compte/profil/périmètre</description>
+        <inputEntry id="UnaryTests_1qdt6ej">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0uqq1qd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0uz3cz1">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0hgk47h">
+          <text>"Actes admins depuis l'espace client"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_07clau9">
+          <text>"Gestion des comptes / profils / périmètres"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1tjx4h7">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0xz8qfz">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1o5r0yx">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1idfpaf">
+          <text>"582"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0a7igp2">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1uw8hrp">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0puxxbf">
+          <text>"Espace Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kmuucm">
+          <text>"Information - Accompagnement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0x5id1s">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01v899w">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1vx7vtx">
+        <description>Actes administratifs ; Redirection vers DEVCLI - Transfert</description>
+        <inputEntry id="UnaryTests_1iv1vp2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_09j8gfr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1yy3pxt">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10owcpk">
+          <text>"Redirection vers DEVCLI"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1grcg57">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1t7yh1x">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0semgq6">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1bc49lb">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rs70sw">
+          <text>"640"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0tah1g8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08z4o9w">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0z0f1lf">
+          <text>"Modification Ligne"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_134j81l">
+          <text>"Redirection vers DEV CLI"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19j802s">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0nv1545">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1durm2g">
+        <description>Actes administratifs ; Echec transfert DEVCLI - Requête</description>
+        <inputEntry id="UnaryTests_0g4iyce">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1aj23n1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0t086wq">
+          <text>"Actes administratifs"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0husijn">
+          <text>"Echec transfert DEVCLI"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1aepxrr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ev1vg3">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0z89chz">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1t246sa">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1fldunj">
+          <text>"641"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1aaeq7n">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nnqno2">
+          <text>"Gestion Administrative"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_142a8an">
+          <text>"Modification Ligne"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rxz5oo">
+          <text>"Redirection vers DEV CLI"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1toge3e">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vpt5bo">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1slzkap">
+        <description>Actes SAV ; Manipulations non abouties</description>
+        <inputEntry id="UnaryTests_1hb5alc">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0s1lpl6">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r2xp44">
+          <text>"Actes SAV"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0v4zqvi">
+          <text>"Manipulations non abouties"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_165c5zq">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qm6be6">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0te8rg8">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03kruav">
+          <text>"545"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0btt5xe">
+          <text>"570"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_182ikbu">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0lup85q">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vbb1cj">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kajio4">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_10m86re">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ncbruo">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0888lru">
+        <description>Actes SAV ; Pas d’IMEI fourni</description>
+        <inputEntry id="UnaryTests_1dc0jeg">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0upptep">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18xawg8">
+          <text>"Actes SAV"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gfgf8h">
+          <text>"Pas d’IMEI fourni"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0r2s03b">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_105tlva">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_17ey4fc">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1f3f8kt">
+          <text>"545"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15pj8e0">
+          <text>"454"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0b392iq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_07yknj9">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1tpxz5o">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0oyqmkm">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09of9mu">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ds13vt">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_12kayac">
+        <description>Actes SAV ; Réclamation facturation</description>
+        <inputEntry id="UnaryTests_0da9cuk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_09mhh4p">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_15zkmzg">
+          <text>"Actes SAV"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0q21d77">
+          <text>"Réclamation facturation"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yhqewd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vq044v">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1i16nsz">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qe61i2">
+          <text>"545"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0rd42ny">
+          <text>"573"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1v8ow5h">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_17btsd0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0gw3ytn">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0tmpcu8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1irnjid">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0m5dk1v">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0isoh0v">
+        <description>Actes non-aboutis ; Manipulations non abouties</description>
+        <inputEntry id="UnaryTests_0mx6861">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1pak2p4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1hcqxiu">
+          <text>"Actes non-aboutis"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0pwro80">
+          <text>"Manipulations non abouties"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1lab3u5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0rkc9v3">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1cdxw13">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vfdo5o">
+          <text>"450"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0awma1h">
+          <text>"569"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jzrp8g">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0iqln2a">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0odu1r2">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jykrz3">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_18pn3rr">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0asxp1w">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0wqgjky">
+        <description>Actes non-aboutis ; Com coupée/com blanche</description>
+        <inputEntry id="UnaryTests_1dtvjby">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1g74qlk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0z474i5">
+          <text>"Actes non-aboutis"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18apo46">
+          <text>"Com coupée/com blanche"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1v5m7n4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a7zlhc">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_05yzom1">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0zvtgr3">
+          <text>"450"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0afn59h">
+          <text>"451"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0elkiqx">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_13zrzrw">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_04ifzq9">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0trir0l">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1izu8xl">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05lamaj">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0pjj2r9">
+        <description>Actes non-aboutis ; Abandon déclaration d'incident</description>
+        <inputEntry id="UnaryTests_0y0l6qp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_065ncqn">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vl9dg4">
+          <text>"Actes non-aboutis"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1wnkq0u">
+          <text>"Abandon déclaration d'incident"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jlsak6">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_036uzji">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0dzi6oi">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0z0nk7g">
+          <text>"450"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0t4dprm">
+          <text>"455"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_13sw7r0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0lmajeb">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12cpqxl">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_014g8n3">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09dxdpp">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1k9smxc">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_14vuwfj">
+        <description>Actes techniques ; Information technique autre</description>
+        <inputEntry id="UnaryTests_11587ek">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0i2kknk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0hv48w0">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0zqhjfa">
+          <text>"Information technique autre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0h6t4ez">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_02ererp">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_00lz509">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_18yi3tc">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_176yydb">
+          <text>"505"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xpzov8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1pjugj1">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1kgl90h">
+          <text>"Espace Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1s7euxw">
+          <text>"Information - Accompagnement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0h3b0az">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0wj70h8">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_05nsb43">
+        <description>Actes techniques ; Information utilisation/options du terminal</description>
+        <inputEntry id="UnaryTests_0hixzl3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ivr0du">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_09hoyku">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_01xp7rk">
+          <text>"Information utilisation/options du terminal"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0qomw2s">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ealsto">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0qf6xvm">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12bw3n7">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1o0woaq">
+          <text>"574"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0inb09k">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_129qzdd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1m3vtu5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ps91m4">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0u4y7z5">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0v8zi21">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_06gg0ot">
+        <description>Actes techniques ; Accès Netaxis</description>
+        <inputEntry id="UnaryTests_0h6ufua">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0gxik6t">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0reo2g4">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1uqow8h">
+          <text>"Accès Netaxis"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1l9ptiq">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0kuvll8">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_19s1f42">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0hx6vzw">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_090s5en">
+          <text>"676"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vt4h4g">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1g9p9xq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vvn8hu">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0oy8rze">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0bdo4aq">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1avwpdw">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_06lk5vc">
+        <description>Actes techniques ; APC - Escalade coupure définitive</description>
+        <inputEntry id="UnaryTests_0lkv61s">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1p9w9y5">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10pc334">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jw39wg">
+          <text>"APC - Escalade coupure définitive"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0x2f6tp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08ffogr">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0758o2k">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0bahsic">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ktf0r8">
+          <text>"654"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09vmp2k">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19cbuyg">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vrtd7n">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1tldht0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0z7ew1b">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1am8u7x">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0hqadm8">
+        <description>Actes techniques ; APC - Information coupure définitive</description>
+        <inputEntry id="UnaryTests_1yfdoxa">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0tv1iu8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0lyh8fn">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bixxhg">
+          <text>"APC - Information coupure définitive"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1cnp23u">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0e38ogu">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0lvvl9f">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0zwm0o6">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1b2x7b3">
+          <text>"653"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1poenui">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ii141b">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_14xtnw9">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0f7p31y">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_068bvw4">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1m84hsm">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0t56yam">
+        <description>Actes techniques ; Information état de la ligne</description>
+        <inputEntry id="UnaryTests_0p0fh62">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19tbn7u">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0y9vqq5">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0dzansq">
+          <text>"Information état de la ligne"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_00qr8w1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1g23mwb">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_133khkg">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qo3aqq">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nfels3">
+          <text>"507"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09k31pb">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0foqhy4">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vpcb3t">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1myiogr">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1bkotht">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1k6cr1s">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1cqe4ad">
+        <description>Actes techniques ; Information guide utilisateur</description>
+        <inputEntry id="UnaryTests_12l0eyn">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a0qkr7">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bddgoz">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jjlh2g">
+          <text>"Information guide utilisateur"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0fak8mg">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mfizag">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0mzmxzf">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mbdzbc">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_18b9prh">
+          <text>"508"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06ok378">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0to5oug">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06d1i5y">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ablois">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0n6v1it">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nsnw77">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0ga8xwd">
+        <description>Actes techniques ; Information matériel</description>
+        <inputEntry id="UnaryTests_1suj5u0">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ugkryt">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mud4lg">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0f6f5zr">
+          <text>"Information matériel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_143a2bg">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1atoscg">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0dkk3g9">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e0k1sz">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06vxwet">
+          <text>"506"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0fec40y">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0c8l6nw">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0a0q03i">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0zux72b">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1dfqwt1">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0peqmru">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1v3rcqy">
+        <description>Actes techniques ; Information technique - Adressage IP Publique / Privée</description>
+        <inputEntry id="UnaryTests_18kpwww">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bm4tp3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1fh1rvq">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ifeue1">
+          <text>"Information technique - Adressage IP Publique / Privée"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_06roqg3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10edjrn">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0aga5yy">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06fl6vz">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1sycl4s">
+          <text>"609"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0n4wzno">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0lw7k9u">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ztks52">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_045kwh0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1hqhcqn">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_11e2njw">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0or360h">
+        <description>Actes techniques ; Information technique - DHCP</description>
+        <inputEntry id="UnaryTests_0ubmzu8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10vjvn3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0f9yz5i">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1jm1fj1">
+          <text>"Information technique - DHCP"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0pjmbjp">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1gujsba">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1xoypf5">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1n2nr6d">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qqvdt6">
+          <text>"612"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jmwgth">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ernsp5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mss6mq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0hkyr4a">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1b4b8tv">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0t0jqzi">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1ylw7ng">
+        <description>Actes techniques ; Information technique - DNS</description>
+        <inputEntry id="UnaryTests_02w5yg3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1wdmjz0">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1kv5ktl">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1po9174">
+          <text>"Information technique - DNS"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1i72z78">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0zm7goj">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0oozqpn">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0o175t0">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_17xljlv">
+          <text>"611"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1u71o2n">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_09jx6vs">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15ac8vd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0mwlhn5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1gdqfum">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1g62ybs">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1iw890o">
+        <description>Actes techniques ; Information technique - Dual Stack IPV4V6</description>
+        <inputEntry id="UnaryTests_0ddjm0a">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19of10x">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0nb5ur5">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1fr1lci">
+          <text>"Information technique - Dual Stack IPV4V6"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1dn2x9o">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xb649n">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_02p825x">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0azul3h">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1mmsv3n">
+          <text>"677"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_062ca9q">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0gayehw">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_090fgn7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_04pj1ad">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e9wlq0">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06u4edp">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1827uwe">
+        <description>Actes techniques ; Information technique - règle NAT/PAT</description>
+        <inputEntry id="UnaryTests_16kdiwa">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xirq2d">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_07rycji">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a56u5p">
+          <text>"Information technique - règle NAT/PAT"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_184zqb4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19d2vgp">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0rpnlyb">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1b77lzp">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03g3fwc">
+          <text>"610"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_08rl5bo">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1eqbjye">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ywg9jv">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0p2a5wa">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0kr8m80">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0gozl7j">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1qwl83l">
+        <description>Actes techniques ; Rappel suite escalade</description>
+        <inputEntry id="UnaryTests_038h3jd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jmd9qd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0uuuyrn">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qwaawk">
+          <text>"Rappel suite escalade"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0cucezv">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ae85jc">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1bj7yei">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0utooe7">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1wqpdh6">
+          <text>"576"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1n0ph3c">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1a29qg8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1aihw14">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1pvpdq7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1k5zo1y">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1w5tk56">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1jjgztn">
+        <description>Actes techniques ; Suivi dossier</description>
+        <inputEntry id="UnaryTests_1gjh4bb">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1y1ksik">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_07qfr15">
+          <text>"Actes techniques"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0notzmm">
+          <text>"Suivi dossier"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_14bmwji">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18x93nn">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_01cy72o">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0l610lp">
+          <text>"546"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jk3ks8">
+          <text>"575"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0pygvdt">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_038gep7">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0xtlo8w">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0j5t5b8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06ie72o">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0up0t7k">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_01a8fa7">
+        <description>Actes hors périmètre ; Périmètre ACC</description>
+        <inputEntry id="UnaryTests_0a70wv0">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1c4t4dr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1iehgys">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1cpjdbf">
+          <text>"Périmètre ACC"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0x9b7r8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08ofxnf">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1go5qkp">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0unsw3y">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qiltri">
+          <text>"496"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0tntxd8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0i46hnc">
+          <text>"Aide et Contact"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0uhspfk">
+          <text>"Espace Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1yvxy9v">
+          <text>"Information - Accompagnement"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_051ox0t">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_089ebj7">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_092a7k7">
+        <description>Actes hors périmètre ; Périmètre autre opérateur</description>
+        <inputEntry id="UnaryTests_0lptnfd">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0kfsjqe">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_11dkesj">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_12rifm7">
+          <text>"Périmètre autre opérateur"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0bmttpm">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vetozr">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0m4vsup">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ai8bz9">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1u5p0dl">
+          <text>"461"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_14dji72">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1sior1u">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qj9nzf">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0nc54e6">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0cy35s3">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1425g5d">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0th00o2">
+        <description>Actes hors périmètre ; Périmètre constructeur mobile / Editeur application</description>
+        <inputEntry id="UnaryTests_1qb8nod">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_19gh6ka">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0r1s4ut">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r274vz">
+          <text>"Périmètre constructeur mobile / Editeur application"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vyda2b">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_06ch4d5">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_01xj9sq">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1a0m131">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15tntka">
+          <text>"462"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1xfwkki">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1g455qm">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ijujph">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0i77ax8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12ale1p">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0x8l4dw">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1hmhjny">
+        <description>Actes hors périmètre ; Périmètre Exploitation Fixe</description>
+        <inputEntry id="UnaryTests_1jfs1s3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0j88nw2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qgqcsi">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0100z9o">
+          <text>"Périmètre Exploitation Fixe"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_148ki7d">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qy5lwn">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1al6cta">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ezc1b3">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_05a8l8m">
+          <text>"498"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0u1d4nr">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0r2t5iy">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0bea4cb">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0uozmkj">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e6gz90">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1dtqg73">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1rd8e8c">
+        <description>Actes hors périmètre ; Périmètre Exploitation Mobile</description>
+        <inputEntry id="UnaryTests_1ywu6kr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0z04bh4">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_027vur2">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0aof2xp">
+          <text>"Périmètre Exploitation Mobile"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1l743uq">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_013ir0b">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_03ql4tm">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1m0xvfn">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1x9klze">
+          <text>"501"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0cse4s0">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0r7t2wz">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0crscy3">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ve0zuq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qoj83r">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1716ll0">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0bitkyc">
+        <description>Actes hors périmètre ; Périmètre Installateur Privé</description>
+        <inputEntry id="UnaryTests_0hky3mj">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1sj8ven">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0sgktxz">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1mo1ggx">
+          <text>"Périmètre Installateur Privé"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1w6bjj2">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0dr0g3t">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1yhdzsu">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02wvwvp">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_02xtnir">
+          <text>"502"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_120d94r">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1adlgb2">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_19wqytq">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_04amcxn">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1vtex7s">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1e4aqe1">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0iol9di">
+        <description>Actes hors périmètre ; Périmètre PRO GP / GP</description>
+        <inputEntry id="UnaryTests_1m0m05n">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vb3mbn">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1tsr02g">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0hnqxk6">
+          <text>"Périmètre PRO GP / GP"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ua17o8">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0r3sayu">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0sqhfp0">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1a8htzn">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0n1fcl3">
+          <text>"571"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ffna70">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0jzjpkw">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nie2uu">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_10gauk5">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0qlfzxi">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1gburde">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1fx6dd4">
+        <description>Actes hors périmètre ; Périmètre Wholesale mobile</description>
+        <inputEntry id="UnaryTests_1ykxesz">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_038fnnr">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1cn87y7">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1opeuic">
+          <text>"Périmètre Wholesale mobile"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0l9fk3q">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0mf4xv8">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1jn3zij">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_16c55za">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1hl6kxt">
+          <text>"572"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1hlwg6e">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jb8xqd">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03wav50">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0ybtf7n">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1ogqqz2">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0vvb64v">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1b85507">
+        <description>Actes hors périmètre ; Test d’appel IVR</description>
+        <inputEntry id="UnaryTests_02cdts9">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_090xltk">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vgxexk">
+          <text>"Actes hors périmètre"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0tr4m3l">
+          <text>"Test d’appel IVR"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0r1xow1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1p3ure1">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_12tsnqn">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_15jklku">
+          <text>"459"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1nk4cea">
+          <text>"457"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0hcl4us">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1j85dra">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_11357d8">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1jgbb3n">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_17m0ux8">
+          <text>"Client"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1uv9369">
+          <text>"NON"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0vmd2e1">
+        <description>Actes administratifs ; Admin - Modification RIB</description>
+        <inputEntry id="UnaryTests_1cf9lfg">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1icab5w">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r23kw1">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1twxp9j">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1r0zp6z">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_097cplp">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0j2m8ye">
+          <text>"INCOMING_CALL"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03byk9d">
+          <text>"427"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_06myg9x">
+          <text>"579"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03s03mh">
+          <text>"Erreur dans l'automatisation du bâtonnage Contact : merci de qualifier correctement le batonnage et de faire un Feedback RFlow"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0y3fs4d">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0lfuv6s">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1qbibtp">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_01enoao">
+          <text></text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_03hqd4k">
+          <text></text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="histo_auto_ctc_sfa">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

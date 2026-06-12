@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_1h9u119" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.2.0">
+  <bpmn:process id="fm07_wsm" name="FM 0.7 Wholesale Mobile 11-06-24" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_1s7p3hs</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1s7p3hs" sourceRef="StartEvent_1" targetRef="Activity_040d16v" />
+    <bpmn:userTask id="Activity_05jvtn6" name="Envoi d&#39;un mail d&#39;escalade à la cellule dédié au Wholesale mobile">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="ff08_destination" label="Adresse mail de la cellule dédiée Wholesale Mobile" type="string">
+            <camunda:properties>
+              <camunda:property id="type" value="mail_destination" />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="ff08_subject" label="Objet" type="string">
+            <camunda:properties>
+              <camunda:property id="type" value="mail_subject" />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="ff08_content" label="Contenu du mail" type="string">
+            <camunda:properties>
+              <camunda:property id="type" value="mail_content" />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="send_mail" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="mail_send" name="Envoyer le mail" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_19e23el</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sd28x0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Activity_040d16v" name="Détails de la demande">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="mf0_2_nom_client" type="string" defaultValue="Nom du client Wholesale Mobile : ">
+            <camunda:properties>
+              <camunda:property id="Type" value="TextArea" />
+              <camunda:property id="placeholder" value="Nom du client Wholesale Mobile : " />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="mf0_2_verbatim_client" type="string" defaultValue="Description du motif de l&#39;appel : ">
+            <camunda:properties>
+              <camunda:property id="Type" value="TextArea" />
+              <camunda:property id="placeholder" value="Description du motif de l&#39;appel : " />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="mf0_2_nom_contact" type="string" defaultValue="Nom du contact à rappeler : ">
+            <camunda:properties>
+              <camunda:property id="Type" value="TextArea" />
+              <camunda:property id="placeholder" value="Nom du contact à rappeler : " />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="mf0_2_coord_contact" type="string" defaultValue="Coordonnées du contact pour le rappeler : ">
+            <camunda:properties>
+              <camunda:property id="Type" value="TextArea" />
+              <camunda:property id="placeholder" value="Coordonnées du contact pour le rappeler : " />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1s7p3hs</bpmn:incoming>
+      <bpmn:outgoing>Flow_19e23el</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_19e23el" sourceRef="Activity_040d16v" targetRef="Activity_05jvtn6" />
+    <bpmn:sequenceFlow id="Flow_1sd28x0" sourceRef="Activity_05jvtn6" targetRef="Activity_1abbmds" />
+    <bpmn:scriptTask id="Activity_1abbmds" name="nom_manuel" scriptFormat="groovy" camunda:resultVariable="nom_manuel">
+      <bpmn:incoming>Flow_1sd28x0</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ckv1nc</bpmn:outgoing>
+      <bpmn:script>nom_manuel = 'Actes hors périmètre - Périmètre Wholesale mobile'</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:intermediateThrowEvent id="Event_1tlz840" name="BATON">
+      <bpmn:incoming>Flow_1ckv1nc</bpmn:incoming>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_0nwciu6" name="baton" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:sequenceFlow id="Flow_1ckv1nc" sourceRef="Activity_1abbmds" targetRef="Event_1tlz840" />
+    <bpmn:callActivity id="Activity_0ym571x" name="Gestion des Bâtonnages" calledElement="fm016_gestion_baton" camunda:calledElementTenantId="rflow">
+      <bpmn:extensionElements>
+        <camunda:in businessKey="#{execution.processBusinessKey}" />
+        <camunda:in variables="all" />
+        <camunda:out variables="all" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_09lnh6l</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ewl9m0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="Event_1cfz910" name="END">
+      <bpmn:incoming>Flow_1ewl9m0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="Event_1wvlhc3" name="BATON">
+      <bpmn:outgoing>Flow_09lnh6l</bpmn:outgoing>
+      <bpmn:linkEventDefinition id="LinkEventDefinition_191b0zp" name="baton" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_09lnh6l" sourceRef="Event_1wvlhc3" targetRef="Activity_0ym571x" />
+    <bpmn:sequenceFlow id="Flow_1ewl9m0" sourceRef="Activity_0ym571x" targetRef="Event_1cfz910" />
+    <bpmn:textAnnotation id="TextAnnotation_14xmkdu">
+      <bpmn:text>Mail : escalade wholesale mobile</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:textAnnotation id="TextAnnotation_0rz7fnk">
+      <bpmn:text>Context : Client Wholesale Mobile</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1ylvmwf" sourceRef="Activity_05jvtn6" targetRef="TextAnnotation_14xmkdu" />
+    <bpmn:association id="Association_1c1kzjn" sourceRef="Activity_040d16v" targetRef="TextAnnotation_0rz7fnk" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="fm07_wsm">
+      <bpmndi:BPMNShape id="TextAnnotation_14xmkdu_di" bpmnElement="TextAnnotation_14xmkdu" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="460" y="80" width="100" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0rz7fnk_di" bpmnElement="TextAnnotation_0rz7fnk" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="330" y="80" width="100" height="54" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1sd28x0_di" bpmnElement="Flow_1sd28x0" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="600" y="200" />
+        <di:waypoint x="710" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19e23el_di" bpmnElement="Flow_19e23el" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="430" y="200" />
+        <di:waypoint x="500" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1s7p3hs_di" bpmnElement="Flow_1s7p3hs" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="215" y="200" />
+        <di:waypoint x="330" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ckv1nc_di" bpmnElement="Flow_1ckv1nc">
+        <di:waypoint x="810" y="200" />
+        <di:waypoint x="902" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09lnh6l_di" bpmnElement="Flow_09lnh6l">
+        <di:waypoint x="398" y="470" />
+        <di:waypoint x="500" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ewl9m0_di" bpmnElement="Flow_1ewl9m0" bioc:stroke="rgb(142, 36, 170)" bioc:fill="rgb(225, 190, 231)">
+        <di:waypoint x="600" y="470" />
+        <di:waypoint x="672" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="179" y="182" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_05jvtn6_di" bpmnElement="Activity_05jvtn6" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="500" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_040d16v_di" bpmnElement="Activity_040d16v" bioc:stroke="black" bioc:fill="white">
+        <dc:Bounds x="330" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1abbmds_di" bpmnElement="Activity_1abbmds" bioc:stroke="rgb(142, 36, 170)" bioc:fill="rgb(225, 190, 231)">
+        <dc:Bounds x="710" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1tlz840_di" bpmnElement="Event_1tlz840" bioc:stroke="#000" bioc:fill="#fff">
+        <dc:Bounds x="902" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="902" y="158" width="37" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ym571x_di" bpmnElement="Activity_0ym571x" bioc:stroke="rgb(142, 36, 170)" bioc:fill="rgb(225, 190, 231)">
+        <dc:Bounds x="500" y="430" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1cfz910_di" bpmnElement="Event_1cfz910" bioc:stroke="#000" bioc:fill="#fff">
+        <dc:Bounds x="672" y="452" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="678" y="495" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1wvlhc3_di" bpmnElement="Event_1wvlhc3" bioc:stroke="#000" bioc:fill="#fff">
+        <dc:Bounds x="362" y="452" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362" y="428" width="37" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1ylvmwf_di" bpmnElement="Association_1ylvmwf" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="522" y="160" />
+        <di:waypoint x="504" y="134" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Association_1c1kzjn_di" bpmnElement="Association_1c1kzjn" bioc:stroke="black" bioc:fill="white">
+        <di:waypoint x="380" y="160" />
+        <di:waypoint x="380" y="134" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

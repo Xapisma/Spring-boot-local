@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:camunda="http://camunda.org/schema/1.0/dmn" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="Definitions_129wm25" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="4.2.0">
+  <decision id="matrice_bbox_pb" name="Matrice BBOX Problematique 13-07-22">
+    <decisionTable id="DecisionTable_0n9mfow">
+      <input id="Input_1" label="TYPO" biodi:width="270" camunda:inputVariable="ff01_typo_incident">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text></text>
+        </inputExpression>
+        <inputValues id="UnaryTests_1c4mvia">
+          <text>"ff01_rupture_voix_bbox","ff01_rupture_data_bbox","ff01_degrad_voix_bbox","ff01_degrad_data_bbox","ff01_fonctionnalite_bbox"</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_06wt1mh" label="PERIMETRE" camunda:inputVariable="ff01_perimetre">
+        <inputExpression id="LiteralExpression_1bdmkvn" typeRef="string">
+          <text></text>
+        </inputExpression>
+        <inputValues id="UnaryTests_1xftrcz">
+          <text>"ff01_rupture_partielle","ff01_rupture_totale"</text>
+        </inputValues>
+      </input>
+      <input id="InputClause_0qlt0wk" label="COMPLEMENT" biodi:width="244" camunda:inputVariable="ff01_complement">
+        <inputExpression id="LiteralExpression_0q3c1bv" typeRef="string">
+          <text></text>
+        </inputExpression>
+        <inputValues id="UnaryTests_1k33vk1">
+          <text>"ff01_complement_e_ko","ff01_complement_r_ko","ff01_complement_qualite_degrad","ff01_complement_er_aleatoire","ff01_complement_voix_ok","ff01_complement_voix_ko","ff01_complement_voix_degrad"</text>
+        </inputValues>
+      </input>
+      <output id="OutputClause_07285rs" name="problematique" typeRef="string" biodi:width="222">
+        <outputValues id="UnaryTests_1ryopwc">
+          <text>"bbox_rupture_voix_totale","bbox_reception_voix_totale","bbox_reception_voix_partielle","bbox_emission_voix_partielle","bbox_rupture_voix_isolee","bbox_emission_voix_totale","bbox_qualite_voix_totale","bbox_qualite_voix_partielle","bbox_er_aleatoire_totale","bbox_er_aleatoire_partielle","bbox_rupture_data_totale","bbox_rupture_data_isolee","bbox_rupture_data_totale","bbox_rupture_voix_et_data","bbox_degrad_data_totale","bbox_degrad_voix_data","bbox_degrad_voix_et_data","bbox_degrad_data_isolee","bbox_fonctionnalite"</text>
+        </outputValues>
+      </output>
+      <rule id="DecisionRule_0n1esq5">
+        <description>ff1145_rupture_totale_service_bbox</description>
+        <inputEntry id="UnaryTests_0u554jp">
+          <text>"ff01_rupture_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_14eh836">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0pahb66">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0n5qoaj">
+          <text>"bbox_rupture_voix_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0jo8j49">
+        <description>Hors Périmètre RFLOW [BBOX  Rupture voix isolée]</description>
+        <inputEntry id="UnaryTests_19t6udn">
+          <text>"ff01_rupture_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vjphxt">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1irp6d7">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_018ucte">
+          <text>"bbox_rupture_voix_isolee"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1shnone">
+        <description>Hors Périmètre RFLOW [BBOX  Emission KO]</description>
+        <inputEntry id="UnaryTests_0p5y6ky">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0m453x3">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_141ewy8">
+          <text>"ff01_complement_e_ko"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0nvdlwa">
+          <text>"bbox_emission_voix_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0tk3vce">
+        <description>Hors Périmètre RFLOW [BBOX  Emission KO]</description>
+        <inputEntry id="UnaryTests_0uesql3">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18m2xmr">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1xxaajy">
+          <text>"ff01_complement_e_ko"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_069bdy2">
+          <text>"bbox_emission_voix_partielle"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0fy9z9a">
+        <description>Hors Périmètre RFLOW [BBOX  Reception KO]</description>
+        <inputEntry id="UnaryTests_19sao60">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ua61le">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1gjhs19">
+          <text>"ff01_complement_r_ko"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0c6na0q">
+          <text>"bbox_reception_voix_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0gko0gz">
+        <description>Hors Périmètre RFLOW [BBOX  Reception KO]</description>
+        <inputEntry id="UnaryTests_0euoji9">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_194du1j">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1m6fu9q">
+          <text>"ff01_complement_r_ko"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1a2ug1t">
+          <text>"bbox_reception_voix_partielle"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_17c52jf">
+        <description>Hors Périmètre RFLOW [BBOX Qualité dégradé]</description>
+        <inputEntry id="UnaryTests_1oocu40">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1t4a7wh">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vh8qk7">
+          <text>"ff01_complement_qualite_degrad"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0rhpv1k">
+          <text>"bbox_qualite_voix_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1muixw7">
+        <description>Hors Périmètre RFLOW [BBOX Qualité dégradé]</description>
+        <inputEntry id="UnaryTests_0cca2a3">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0jtrwmw">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1vsj1x0">
+          <text>"ff01_complement_qualite_degrad"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1t814we">
+          <text>"bbox_qualite_voix_partielle"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0fcc5th">
+        <description>Hors Périmètre RFLOW [ BBOX  Emission / Réception aléatoire]</description>
+        <inputEntry id="UnaryTests_1qkqaoa">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1sokx6v">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0a51xsr">
+          <text>"ff01_complement_er_aleatoire"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_17vpcwi">
+          <text>"bbox_er_aleatoire_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1nwm87b">
+        <description>Hors Périmètre RFLOW [ BBOX  Emission / Réception aléatoire]</description>
+        <inputEntry id="UnaryTests_0b2kmnr">
+          <text>"ff01_degrad_voix_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18yhjit">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1kzj0vv">
+          <text>"ff01_complement_er_aleatoire"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1rz7bf3">
+          <text>"bbox_er_aleatoire_partielle"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_16fcft6">
+        <description>Net access</description>
+        <inputEntry id="UnaryTests_0hcjo8p">
+          <text>"ff01_rupture_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10apc8q">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0o219qg">
+          <text>"ff01_complement_voix_ok"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1xx1qjm">
+          <text>"bbox_rupture_data_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_055x2g8">
+        <description>Hors Périmètre RFLOW [BBOX Qualité dégradé]</description>
+        <inputEntry id="UnaryTests_1ja2qq8">
+          <text>"ff01_rupture_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_044il71">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1umvlv5">
+          <text>"ff01_complement_voix_degrad"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0nysf2c">
+          <text>"bbox_data_ko_voix_degrad"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1bz7x4b">
+        <description>ff1145_rupture_totale_service_bbox</description>
+        <inputEntry id="UnaryTests_0ty7dav">
+          <text>"ff01_rupture_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1hbk1e9">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0xt1xhc">
+          <text>"ff01_complement_voix_ko"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_07niudr">
+          <text>"bbox_rupture_voix_et_data"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1aqow4q">
+        <description>Hors Périmètre RFLOW [BBOX  Autres]</description>
+        <inputEntry id="UnaryTests_10tjo91">
+          <text>"ff01_rupture_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1efuhf7">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0h7bao2">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1otrhyw">
+          <text>"bbox_rupture_data_isolee"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0a5r4pf">
+        <description>Hors Périmètre RFLOW [BBOX  Autres]</description>
+        <inputEntry id="UnaryTests_02nv5qt">
+          <text>"ff01_degrad_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1ul7xv0">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0aisasu">
+          <text>"ff01_complement_voix_ok"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0aajmpw">
+          <text>"bbox_degrad_data_totale"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1gi48qb">
+        <description>Hors Périmètre RFLOW [BBOX Rupture/Degradation data]</description>
+        <inputEntry id="UnaryTests_07l5tom">
+          <text>"ff01_degrad_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1o2hbn4">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1jli62w">
+          <text>"ff01_complement_voix_degrad"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1he0uuv">
+          <text>"bbox_degrad_voix_data"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1gptqpc">
+        <description>Hors Périmètre RFLOW [BBOX Rupture/Degradation data et voix ]</description>
+        <inputEntry id="UnaryTests_0k9r01u">
+          <text>"ff01_degrad_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_17htuuj">
+          <text>"ff01_rupture_total"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ti18fx">
+          <text>"ff01_complement_voix_ko"</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_11yyh4z">
+          <text>"bbox_degrad_voix_et_data"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0o1bal8">
+        <description>Hors Périmètre RFLOW [BBOX Degradadation Data isolée]</description>
+        <inputEntry id="UnaryTests_00gbr1w">
+          <text>"ff01_degrad_data_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vohhy3">
+          <text>"ff01_rupture_partiel"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1huwu7j">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1xeexa6">
+          <text>"bbox_degrad_data_isolee"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1l8wegu">
+        <description>Hors Périmètre RFLOW [BBOX Fonctionnalités ]</description>
+        <inputEntry id="UnaryTests_0j9uok3">
+          <text>"ff01_fonctionnalite_bbox"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0vg5315">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0wi3x0a">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1a4yet0">
+          <text>"bbox_fonctionnalite"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape dmnElementRef="matrice_bbox_pb">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
